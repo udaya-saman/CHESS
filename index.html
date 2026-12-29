@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chess Unfolds • Publishing desk</title>
-<style>*{box-sizing:border-box}body{background:#061c20;color:#fff8e7;font:16px/1.5 system-ui;margin:0 auto;max-width:1060px;padding:28px 3%}h1,h2{font:700 clamp(28px,4vw,44px)/1.2 Georgia;margin:12px 0}h2{font-size:28px}small,summary,b{color:#61edc7}header{display:flex;align-items:center;justify-content:space-between;gap:12px}button,select,a{font:inherit;border:1px solid #35615c;border-radius:9px;background:#102f33;color:#fffaea;padding:9px 14px;cursor:pointer;text-decoration:none}select{max-width:100%}button:hover,a:hover,button.on{background:#65edc6;color:#062423}article{display:grid;grid-template-columns:32% minmax(0,1fr);gap:4%;margin-top:24px}img{width:100%;border-radius:14px;display:block;margin-bottom:16px}section{padding:22px;background:#0c2b30;border-radius:18px;min-width:0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px;color:#f9f6e9}aside{overflow-wrap:anywhere;color:#b3cfca}details{border-top:1px solid #315053;padding:13px 0}summary{cursor:pointer}button{font-size:14px;font-weight:600}nav{display:flex;flex-wrap:wrap;gap:8px}aside a{display:inline-block;font-size:14px}p{color:#bfd8d3}aside img.portrait{max-width:218px} [hidden]{display:none!important} @media(max-width:700px){article{display:block}aside{margin-bottom:18px}aside img{max-width:300px}aside img.portrait{max-width:150px}section{padding:14px}pre{font-size:15px}}#gallery{margin-top:14px}#covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin-top:16px}#covers button{padding:6px;align-self:start}#covers img{margin-bottom:6px;border-radius:6px}</style>
+<style>*{box-sizing:border-box}body{background:#061c20;color:#fff8e7;font:16px/1.5 system-ui;margin:0 auto;max-width:1060px;padding:28px 3%}h1,h2{font:700 clamp(28px,4vw,44px)/1.2 Georgia;margin:12px 0}h2{font-size:28px}small,summary,b{color:#61edc7}header{display:flex;align-items:center;justify-content:space-between;gap:12px}button,select,a{font:inherit;border:1px solid #35615c;border-radius:9px;background:#102f33;color:#fffaea;padding:9px 14px;cursor:pointer;text-decoration:none}select{max-width:100%}button:hover,a:hover,button.on{background:#65edc6;color:#062423}article{display:grid;grid-template-columns:32% minmax(0,1fr);gap:4%;margin-top:24px}img{width:100%;border-radius:14px;display:block;margin-bottom:16px}section{padding:22px;background:#0c2b30;border-radius:18px;min-width:0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px;color:#f9f6e9}aside{overflow-wrap:anywhere;color:#b3cfca}details{border-top:1px solid #315053;padding:13px 0}summary{cursor:pointer}button{font-size:14px;font-weight:600}nav{display:flex;flex-wrap:wrap;gap:8px}aside a{display:inline-block;font-size:14px}p{color:#bfd8d3}aside img.portrait{max-width:218px} [hidden]{display:none!important} @media(max-width:700px){article{display:block}aside{margin-bottom:18px}aside img{max-width:300px}aside img.portrait{max-width:150px}section{padding:14px}pre{font-size:15px}}#gallery{margin-top:14px}#covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin-top:16px}#covers button{padding:6px;align-self:start}#covers img{margin-bottom:6px;border-radius:6px}#when .slTime{color:#ffdf98;font-weight:700}#when .colombo{background:#163d3c}#slots button{margin-bottom:12px}#when label{display:inline-block;max-width:100%;margin-right:10px}
+</style>
 <small>CHESS UNFOLDS &nbsp; / &nbsp; PUBLISHING DESK</small><style>
 .deskTabs,.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;align-items:center}
 .deskTabs button{letter-spacing:.05em}
@@ -20,12 +21,12 @@ canvas{display:block;width:100%;border-radius:12px;margin-bottom:10px}
 @media(max-width:600px){#postGrid{display:block}#visual{margin-bottom:15px}.timeRow{font-size:13px}.deskTabs button{font-size:12px;padding:9px}.deskTabs{gap:5px}}
 </style>
 <div class="deskTabs" role="group" aria-label="Publishing desk">
-<button aria-pressed="true" data-panel="videos">VIDEOS &amp; REELS</button>
-<button aria-pressed="false" data-panel="daily">POSTS</button>
+<button aria-pressed="true" data-panel="daily">POSTS</button>
 <button aria-pressed="false" data-panel="when">PUBLISHING TIMES</button>
 <button aria-pressed="false" data-panel="academy">TUTORIALS</button>
+<button aria-pressed="false" data-panel="videos">VIDEOS &amp; REELS</button>
 </div>
-<div id="videos">
+<div id="videos" hidden>
 <h1>5 long videos &amp; 29 reels</h1><p>Choose a video, then select a platform. Save the JPG where available. First edits and cinematic cuts of the same story are alternatives.</p><nav><select aria-label="Choose a video" onchange="story=+this.value;show()"><option value="0">06:00 • The Last Pawn</option><option value="1">40:00 • Choosing a chess opening</option><option value="2">06:00 • Eight chess endgames</option><option value="3">Reel • Stafford Gambit • Two bishops</option><option value="4">Reel • Stafford Gambit</option><option value="5">Reel • Norway Chess · first edit</option><option value="6">Reel • Knight promotion</option><option value="7">Reel • King’s Gambit</option><option value="8">Reel • Kasparov’s Immortal</option><option value="9">Reel • Queen sacrifice</option><option value="10">Reel • Halloween Gambit</option><option value="11">Reel • Knight windmill · first edit</option><option value="12">Reel • Légal’s Mate · first edit</option><option value="13">Reel • Knight sacrifice</option><option value="14">Reel • Oslo Bishop</option><option value="15">Reel • Légal’s Mate · cinematic</option><option value="16">Reel • Knight Windmill · cinematic</option><option value="17">Reel • Qg3 V2</option><option value="18">Reel • Queen Fork</option><option value="19">Reel • Lasker Trap</option><option value="20">Reel • Hidden Check</option><option value="21">Reel • One Pawn Left</option><option value="22">Reel • Triple Fork</option><option value="23">Reel • Second Offer</option><option value="24">Reel • Stalemate</option><option value="25">Reel • Open File</option><option value="26">Reel • Bishop Trap V3</option><option value="27">Reel • Queen Trap V2</option><option value="28">Reel • King Chase</option><option value="29">Reel • Two Squares</option><option value="30">Reel • Carlsen</option><option value="31">Reel • Scholars Mate</option><option value="32">Full HD • The Extra Pawn</option><option value="33">Full HD • 8 Deadly Traps for White</option></select><button onclick="platform=0;show()">YouTube</button><button onclick="platform=1;show()">Facebook</button></nav><details id="gallery"><summary>Browse all 34 videos and reels</summary><div id="covers"></div></details><article hidden><aside><img class="" alt="The Last Pawn" src="images/The_Last_Pawn.jpg" loading="lazy" decoding="async"><a download="The_Last_Pawn.jpg" href="images/The_Last_Pawn.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Last_Pawn_Full_HD.mp4</aside><section><small>06:00 &nbsp; / &nbsp; LONG VIDEO</small><h2>The Last Pawn</h2><div class="platform"><p>The description includes chapters and hashtags.</p><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Carlsen vs Gukesh at Norway Chess 2026 | The Last Pawn</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Magnus Carlsen has one pawn left against Gukesh. It’s two squares from promotion, but a knight is waiting for it. Can you find the winning move before Magnus plays it?
 
 Follow the final round in Oslo from the Caro-Kann opening to the moment Carlsen marches his king to b6. Watch how the pawn race changes after the bishops trade, then pause at 05:38 and calculate White’s next move.
@@ -509,14 +510,14 @@ b.onclick=()=>{story=i;document.querySelector('select').value=i;this.open=false;
 <pre>When I send a tutorial number alone, treat it as a request to produce that Chess Unfolds Cinematic Academy episode. Read the matching numbered brief at https://udaya-saman.github.io/CHESS/#tutorial-001 replacing 001 with the three-digit number. If scripts cannot run, read the academy-data JSON and the production instructions in index.html from udaya-saman/CHESS on GitHub. Use the exact episode ID, article links and production cues. Apply all project rules, verify the chess, render and deliver the finished long video. Never invent a missing episode or claim an unrendered video is finished.</pre></details>
 </section>
 </div></div>
-<div id="daily" hidden>
+<div id="daily">
 <h1>Daily posts</h1>
 <p>29 Dec 2026 to 28 Feb 2027 · Puzzles on Tuesday, Thursday, Saturday and Sunday. Lessons on Monday, Wednesday and Friday.</p>
 <div class="bar"><button id="prev" aria-label="Previous day">‹</button>
 <input id="day" aria-label="Post date" type="date" min="2026-12-29" max="2027-02-28">
 <button id="next" aria-label="Next day">›</button></div>
 <div id="postGrid">
-<div id="visual"><canvas id="board" width="1080" height="1080" role="img"></canvas><button id="saveBoard">Save board PNG</button></div>
+<div id="visual"><canvas id="board" width="1080" height="1080" role="img"></canvas><button id="saveBoard">Save image PNG</button></div>
 <section>
 <small id="label"></small><h2 id="topic"></h2>
 <header><b>Post</b><button onclick="copyField(this)">Copy</button></header><pre id="caption"></pre>
@@ -527,8 +528,8 @@ b.onclick=()=>{story=i;document.querySelector('select').value=i;this.open=false;
 </div>
 <div id="when" hidden>
 <h1>Publishing times</h1>
-<p>Choose a week and compare each audience’s local slot with the time to schedule in Sri Lanka. Dates reflect daylight saving and midnight changes.</p>
-<label>Week containing <input type="date" id="week" min="2026-01-01" max="2099-12-31"></label>
+<p>Select the date in your target audience’s time zone. Each table shows one release worldwide. Choose “Compare separate local slots” to plan different releases by market.</p>
+<label>Target audience <select id="audience"></select></label> <label>Local date <input type="date" id="week" min="2026-01-01" max="2099-12-31"></label>
 <div id="slots"></div>
 <p>These are starting points from Buffer’s engagement studies. Facebook figures cover posts across formats. Compare early views and watch time against your own audience activity before settling on a schedule.</p>
 <div class="bar"><a class="source" href="https://buffer.com/resources/best-time-to-post-on-youtube/">YouTube study</a> · <a class="source" href="https://buffer.com/resources/best-time-to-post-on-facebook/">Facebook study</a> · <a class="source" href="https://support.google.com/youtube/answer/141805?hl=en">YouTube timing guidance</a></div>
@@ -581,44 +582,116 @@ document.querySelectorAll('#videos article').forEach((article,i)=>{
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Colombo'}).format(new Date())
 const date=byId('day')
 date.value=today<date.min?date.min:today>date.max?date.max:today
-function drawBoard(fen,side){
+// Original geometric chess symbols in a 100 × 100 design space.
+const symbols={
+ P:['M24 88Q24 78 32 73L40 52C17 39 28 12 50 12C72 12 83 39 60 52L68 73Q76 78 76 88Z','M37 55H63'],
+ R:['M18 12H33V26H43V12H57V26H67V12H82V39L69 48V73L79 80V89H21V80L31 73V48L18 39Z','M32 47H68 M31 73H69'],
+ B:['M17 89Q17 75 36 69L39 59C17 45 34 24 50 7C66 24 83 45 61 59L64 69Q83 75 83 89Z','M65 25L48 43 M37 64H63'],
+ Q:['M21 89V79L29 70L12 24L36 42L50 10L64 42L88 24L71 70L79 79V89Z','M29 69H71 M27 79H73'],
+ K:['M46 6H54V14H65V22H54V35C76 21 94 37 82 56L70 72L78 80V89H22V80L30 72L18 56C6 37 24 21 46 35V22H35V14H46Z','M50 36V54 M31 71H69'],
+ N:['M17 89Q18 71 40 59L49 46L31 54L19 51L12 41L34 21L33 7L49 16C74 17 87 39 81 72L85 89Z','M36 32L39 31 M24 78H76']
+}
+function drawPiece(c,key,x,y,size){
+ const [outline,detail]=symbols[key.toUpperCase()],white=key===key.toUpperCase()
+ c.save()
+ c.translate(x-size/2,y-size/2)
+ c.scale(size/100,size/100)
+ c.lineJoin=c.lineCap='round'
+ c.fillStyle=white?'#fffcf0':'#09212a'
+ c.strokeStyle=white?'#09212a':'#fff7e3'
+ const shape=new Path2D(outline)
+ c.lineWidth=white?7:4
+ c.stroke(shape)
+ c.fill(shape)
+ c.lineWidth=4
+ c.stroke(new Path2D(detail))
+ c.restore()
+}
+function surface(label){
  const canvas=byId('board'),c=canvas.getContext('2d')
- canvas.setAttribute('aria-label',side+'. Position '+fen)
- c.fillStyle='#062425'
+ canvas.setAttribute('aria-label',label)
+ c.fillStyle='#062328'
  c.fillRect(0,0,1080,1080)
  c.textAlign='center'
  c.textBaseline='middle'
- c.fillStyle='#ffdf98'
- c.font='bold 44px Georgia'
- c.fillText(side,540,48)
- const files='abcdefgh'
+ return c
+}
+function lettering(c,str,x,y,size,color='#fff9e6',limit=980){
+ c.font='bold '+size+'px system-ui, sans-serif'
+ c.fillStyle=color
+ c.fillText(str,x,y,limit)
+}
+function drawBoard(fen,side){
+ const c=surface(side+'. Position '+fen)
+ lettering(c,side,540,53,47)
  fen.split(' ')[0].split('/').forEach((row,r)=>{
    let f=0
    for(const s of row.replace(/[1-8]/g,n=>'.'.repeat(+n))){
-     const x=76+116*f,y=87+116*r
-     c.fillStyle=(f+r)%2?'#438979':'#f7edd5'
+     const x=76+116*f,y=94+116*r
+     c.fillStyle=(f+r)%2?'#519988':'#f4ecd7'
      c.fillRect(x,y,116,116)
-     if(s!=='.'){
-       const white=s===s.toUpperCase()
-       const symbol='♚♛♜♝♞♟'['kqrbnp'.indexOf(s.toLowerCase())]+'\uFE0E'
-       c.font='96px "DejaVu Sans","Segoe UI Symbol","Apple Symbols",serif'
-       c.lineWidth=white?6:2
-       c.strokeStyle=white?'#102729':'#e2eedc'
-       c.fillStyle=white?'#fffdf2':'#081b21'
-       c.strokeText(symbol,x+58,y+62)
-       c.fillText(symbol,x+58,y+62)
-       if(white){
-         c.fillStyle='#102729'
-         c.fillText('♔♕♖♗♘♙'['KQRBNP'.indexOf(s)]+'\uFE0E',x+58,y+62)
-       }
-     }
+     if(s!=='.')drawPiece(c,s,x+58,y+58,109)
      f++
    }
-   c.font='bold 30px system-ui'
-   c.fillStyle='#bcebd9'
-   c.fillText(files[r],134+r*116,1046)
-   c.fillText(8-r,43,145+r*116)
+   lettering(c,'abcdefgh'[r],134+r*116,1051,30,'#a8e4cc')
+   lettering(c,8-r,42,152+r*116,30,'#a8e4cc')
  })
+}
+// Each lesson uses a labelled diagram excerpt or an illustrated notation example.
+const illustrations={
+ '2026-12-30':['QK','d1  •  e1','White’s queen starts on a light square.'],
+ '2027-01-01':['P','d5   ↖   e4   ↗   f5','A white pawn on e4 attacks two squares.'],
+ '2027-01-04':['N','Light → dark → light','Each jump changes the knight’s square colour.'],
+ '2027-01-06':['R','O-O','An attacked rook alone doesn’t prevent castling.'],
+ '2027-01-08':['Pp','exd6 e.p.','En passant is available only on the next move.'],
+ '2027-01-11':['N','f8 → h7','A knight on f8 checks a king on h7.'],
+ '2027-01-13':['B','f1  ·  e2  ·  d3','A bishop stays on its original colour.'],
+ '2027-01-15':['k','No legal moves','In check? Mate. Safe on its square? Stalemate.'],
+ '2027-01-18':['K','e1 → d1 → c1','The king never crosses b1 when castling long.'],
+ '2027-01-20':['N','Capture or escape','A knight check can’t be blocked.'],
+ '2027-01-22':['rNK','Absolute pin','Moving the knight would expose its king.'],
+ '2027-01-25':['r','Check','Can you escape, capture or block?'],
+ '2027-01-27':['R','h1 → h2 → h1','Returning the rook cannot restore castling rights.'],
+ '2027-01-29':['QQ','=Q','Promotion can give you a second queen.'],
+ '2027-02-01':['R','7 + 7 = 14','An empty board gives a rook 14 destinations.'],
+ '2027-02-03':['N','a1  vs  d4','On an empty board, two jumps or eight?'],
+ '2027-02-05':['rBK','Pinned, still guarding','A pin doesn’t erase the piece’s attacks.'],
+ '2027-02-08':['B','Bxf7+','A bishop captures on f7 and gives check.'],
+ '2027-02-10':['K','O-O   •   O-O-O','Short and long castling in PGN.'],
+ '2027-02-12':['NN','Nbd2   •   Nfd2','The extra letter identifies the starting file.'],
+ '2027-02-15':['K','3 occurrences','Compare the turn, pieces and legal options.'],
+ '2027-02-17':['k','5 occurrences','Fivefold repetition automatically draws the game.'],
+ '2027-02-19':['P','50 moves each','A pawn move or a capture resets the count.'],
+ '2027-02-22':['K','Time runs out','A lone king cannot win on time under FIDE rules.'],
+ '2027-02-24':['P','c2 → c3 → c4','Both squares must be clear for the double step.'],
+ '2027-02-26':['Qk','75 moves each','Mate on the final move takes precedence.']
+}
+function drawLesson(day,title){
+ const [icons,example,tip]=illustrations[day]
+ const c=surface([title,example,tip].join('. '))
+ lettering(c,'CHESS UNFOLDS    /    LESSON',540,84,32,'#76e6c6')
+ let lines=['']
+ c.font='bold 72px system-ui'
+ for(const word of title.split(' ')){
+   const line=(lines.at(-1)+' '+word).trim()
+   if(c.measureText(line).width>950)lines.push(word)
+   else lines[lines.length-1]=line
+ }
+ lines.forEach((line,i)=>lettering(c,line,540,221+(i-(lines.length-1)/2)*84,72))
+ const size=icons.length===1?356:icons.length===2?310:275
+ for(let i=0;i<icons.length;i++){
+   const x=540+(i-(icons.length-1)/2)*size
+   c.fillStyle=i%2?'#efe5cd':'#55a895'
+   c.beginPath()
+   c.roundRect(x-size/2+3,523-size/2,size-6,size-6,22)
+   c.fill()
+   drawPiece(c,icons[i],x,520,size*.85)
+ }
+ lettering(c,example,540,797,72,'#ffdc96')
+ const words=tip.split(' ')
+ let split=Math.ceil(words.length/2)
+ while(split>1 && words.slice(0,split).join(' ').length>words.slice(split).join(' ').length+6)split--
+ ;[words.slice(0,split),words.slice(split)].forEach((part,i)=>lettering(c,part.join(' '),540,912+56*i,44))
 }
 function showPost(){
  const post=calendar[date.value]
@@ -630,14 +703,14 @@ function showPost(){
  byId('label').textContent=date.valueAsDate.toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'UTC'})+(fen?' • PUZZLE':' • LESSON')
  byId('topic').textContent=title
  byId('caption').textContent=copy
- byId('postGrid').classList.toggle('single',!fen)
- byId('visual').hidden=byId('solution').hidden=byId('notation').hidden=!fen
+ byId('solution').hidden=byId('notation').hidden=!fen
  byId('solution').open=byId('notation').open=false
  byId('fen').textContent=fen
  byId('answer').textContent=fen?extra:''
  byId('law').hidden=!!fen
  if(fen)drawBoard(fen,title)
- else byId('law').textContent='FIDE Laws of Chess · '+(extra==='C'?'Appendix C':'Article '+extra)
+ else drawLesson(date.value,title)
+ if(!fen)byId('law').textContent='FIDE Laws of Chess · '+(extra==='C'?'Appendix C':'Article '+extra)
 }
 date.oninput=showPost
 byId('prev').onclick=()=>{date.stepDown();showPost()}
@@ -655,35 +728,88 @@ const markets=[
  ['UK · London','Europe/London'],['Australia · Sydney','Australia/Sydney'],
  ['Australia · Perth','Australia/Perth'],['Sri Lanka · Colombo','Asia/Colombo']
 ]
-const week=byId('week')
+const week=byId('week'),audience=byId('audience')
+markets.forEach(([city],i)=>audience.add(new Option(city,i)))
+audience.add(new Option('Compare separate local slots','all'))
 week.value=today
+// First-ranked local hour for each weekday, Sunday through Saturday.
+const schedule=[
+ ['YouTube videos',[10,9,9,7,17,12,12],0],
+ ['YouTube Shorts',[19,20,20,19,19,16,19],5],
+ ['Facebook videos & Reels',[10,21,8,8,9,8,22],4]
+]
+function zoneFor(zone,instant){
+ // British Columbia changed to year-round UTC−7 in March 2026.
+ return zone==='America/Vancouver' && instant>=Date.UTC(2026,2,8,10)?'Etc/GMT+7':zone
+}
+function wall(ms,zone){
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zoneFor(zone,ms),year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'})
+ const t=Object.fromEntries(fmt.formatToParts(ms).map(p=>[p.type,+p.value]))
+ return Date.UTC(t.year,t.month-1,t.day,t.hour,t.minute)
+}
+function instantAt(target,zone){
+ let ms=target
+ for(let i=0;i<3;i++){
+   const error=target-wall(ms,zone)
+   if(!error)break
+   ms+=error
+ }
+ return ms
+}
+function localLabel(ms,zone){
+ const local=new Date(wall(ms,zone))
+ const day=local.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'})
+ const hour=local.toLocaleTimeString('en-US',{timeZone:'UTC',hour:'numeric',minute:'2-digit',hour12:true})
+ return day+' · '+hour
+}
 function showTimes(){
  const slots=byId('slots')
  slots.replaceChildren()
- if(!week.valueAsDate||!week.validity.valid)return
- const monday=week.valueAsNumber-((week.valueAsDate.getUTCDay()+6)%7)*86400000
- const format=(ms,timeZone)=>new Intl.DateTimeFormat('en-GB',{timeZone,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ms)
- for(const [name,day,hour] of [['YouTube videos · Sunday',6,10],['YouTube Shorts · Friday',4,16],['Facebook videos & Reels · Thursday',3,9]]){
+ if(!week.valueAsDate||!week.validity.valid){slots.textContent='Select a valid publication date.';return}
+ const comparison=audience.value==='all'
+ const day=week.valueAsDate.getUTCDay()
+ for(const [name,hours,peak] of schedule){
+   const target=week.valueAsNumber+hours[day]*3600000
    const card=document.createElement('section')
-   card.innerHTML='<h2>'+name+'</h2><div class="timeRow"><b>Audience</b><b>Local time</b><b>Sri Lanka</b></div>'
-   for(const [city,timeZone] of markets){
-     // Convert the target wall clock to an instant using the offset on that date.
-     const target=monday+day*86400000+hour*3600000
-     let instant=target
-     const clock=new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'})
-     for(let pass=0;pass<2;pass++){
-       const t=Object.fromEntries(clock.formatToParts(instant).map(p=>[p.type,+p.value]))
-       instant+=target-Date.UTC(t.year,t.month-1,t.day,t.hour,t.minute)
-     }
+   const heading=document.createElement('h2')
+   heading.textContent=name
+   card.append(heading)
+   const sri='Asia/Colombo'
+   const release=comparison?null:instantAt(target,markets[+audience.value][1])
+   if(!comparison){
+     const summary=document.createElement('p')
+     summary.textContent='Schedule in Sri Lanka · '+localLabel(release,sri)
+     summary.className='slTime'
+     card.append(summary)
+   }
+   const best=document.createElement('button')
+   best.textContent='Weekly peak · '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][peak]+' '+(hours[peak]%12||12)+(hours[peak]<12?' AM':' PM')
+   best.disabled=day===peak
+   best.onclick=()=>{week.valueAsNumber+=((peak-day+7)%7)*86400000;showTimes()}
+   card.append(best)
+   const head=document.createElement('div')
+   head.className='timeRow'
+   head.innerHTML=comparison?'<b>Audience</b><b>Local slot</b><b>Sri Lanka</b>':'<b>Location</b><b>Local time</b><b>From target</b>'
+   card.append(head)
+   for(const [city,zone] of markets){
+     const ms=comparison?instantAt(target,zone):release
      const row=document.createElement('div')
      row.className='timeRow'
-     row.innerHTML='<span>'+city+'</span><span>'+format(instant,timeZone)+'</span><strong>'+format(instant,'Asia/Colombo')+'</strong>'
+     const difference=Math.round((wall(ms,zone)-target)/60000)
+     const delta=difference===0?'Same time':(difference>0?'+':'−')+Math.floor(Math.abs(difference)/60)+'h'+(Math.abs(difference)%60?' 30m':'')
+     const values=[city,localLabel(ms,zone),comparison?localLabel(ms,sri):delta]
+     values.forEach((value,i)=>{
+       const cell=document.createElement(i===(comparison?2:1)?'strong':'span')
+       cell.textContent=value
+       row.append(cell)
+     })
+     if(!comparison&&zone===sri)row.classList.add('colombo')
      card.append(row)
    }
    slots.append(card)
  }
 }
-week.oninput=showTimes
+week.oninput=audience.onchange=showTimes
 showTimes()
 </script>
 <script type="application/json" id="academy-data">
