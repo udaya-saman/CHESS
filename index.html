@@ -690,11 +690,53 @@ async function copyField(b){let el=b.parentNode.nextElementSibling;try{await nav
 </div>
 <div id="when" hidden>
 <h1>Publishing times</h1>
-<p>Select the date in your target audience’s time zone. Each table shows one release worldwide. Choose “Compare separate local slots” to plan different releases by market.</p>
-<label>Target audience <select id="audience"></select></label> <label>Local date <input type="date" id="week" min="2026-01-01" max="2099-12-31"></label>
-<div id="slots"></div>
-<p>These are starting points from Buffer’s engagement studies. Facebook figures cover posts across formats. Compare early views and watch time against your own audience activity before settling on a schedule.</p>
-<div class="bar"><a class="source" href="https://buffer.com/resources/best-time-to-post-on-youtube/">YouTube study</a> · <a class="source" href="https://buffer.com/resources/best-time-to-post-on-facebook/">Facebook study</a> · <a class="source" href="https://support.google.com/youtube/answer/141805?hl=en">YouTube timing guidance</a></div>
+<p>Choose the audience you want to reach first. Use the gold Sri Lanka date and time to schedule publication in Colombo. All clocks use 24-hour time.</p>
+<style>
+#when .plan{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0}
+#when .plan label{display:grid;gap:4px;margin:0;max-width:100%;font-weight:600}
+#when .plan :is(input,select,button){margin:0;height:44px;min-width:0;max-width:100%;font:inherit;background:#102f33;color:#fff8e7;border:1px solid #42746c;padding:8px;border-radius:9px;color-scheme:dark}
+#when .plan button:hover{background:#65edc6;color:#062423}
+#when .plan label:first-child{flex:1 1 235px}
+#when .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#when .clock{padding:12px;border-radius:12px;background:#061c20;display:grid;gap:4px;align-content:start;overflow-wrap:anywhere}
+#when .clock strong{font:700 clamp(23px,4vw,36px)/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#when .clock span,#when .clock b{font-size:14px;color:inherit}
+#when .clock.slTime{background:#163d3c}
+#when .slotTable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+#when .slotTable :is(td,th){padding:9px 4px;text-align:left;border-bottom:1px solid #315053;overflow-wrap:anywhere}
+#when .slotTable strong{display:block;font-variant-numeric:tabular-nums;font-size:17px}
+#when th{color:#65edc6}
+#when .slotTable span{display:block;font-size:13px}
+#when .sources a{display:inline-block;margin:5px 12px 5px 0}
+#when .past{color:#ffcf99}
+#when summary{cursor:pointer}
+#when #slots button{margin:4px 8px 10px 0}
+@media(max-width:480px){#when .clock{padding:9px}#when .pair{gap:6px}#when .slotTable span{font-size:12px}#when .plan label:first-child{flex-basis:100%}}
+</style>
+<div class="plan"><label>Target audience<select id="audience"></select></label>
+<label id="localDate">Audience date<input type="date" id="week" min="2026-01-01" max="2099-12-31"></label>
+<button id="targetToday">Today</button></div>
+<p id="planNote"></p>
+<div id="slots" aria-live="polite"></div>
+<details class="sources"><summary>How to use the research and refine your times</summary>
+<p>These starting times use public studies, reviewed 30 December 2026. They estimate when to go live. Upload early enough for processing and check the scheduling time zone.</p>
+<p><b>YouTube</b> · Buffer analysed 1.8 million videos. Each day uses its first and second local choices for that format. Sunday at 10:00 leads for long lessons and Friday at 16:00 for Shorts. Timing may help initial views. YouTube has found no established long-term advantage.</p>
+<p><b>Facebook</b> · Meta is grouping video uploads under Reels. Here, “long” and “short” refer to the content. Dash Social found no reliable hourly advantage across 211,000+ Reels. The suggestions below are experiments drawn from wider Facebook activity. No channel analytics were available.</p>
+<p>For US, Canadian and Sri Lankan audiences, try a morning lesson and a lunchtime puzzle, reversing the windows for the alternative test. These are broad benchmarks from Buffer, Dash Social and Sprout Social. For the UK and Australia, try the regional Sprout windows for lessons and a local morning for short clips. The UK and Australian study times use GMT and AEST respectively. We convert those fixed references to the selected city’s actual clock, including summer time.</p>
+<p>Check YouTube Studio → Analytics → Audience for the last 28 days, plus Meta Business Suite insights. For four weeks, alternate the suggested and second times on comparable days. Compare 24-hour watch time for lessons and retention and shares for clips within each platform. Prioritise your strongest countries and repeat with more posts if results are close.</p>
+<a class="source" href="https://buffer.com/resources/best-time-to-post-on-youtube/">Buffer · YouTube</a>
+<a class="source" href="https://support.google.com/youtube/answer/141805?hl=en">YouTube · Timing</a>
+<a class="source" href="https://support.google.com/youtube/answer/9314416?hl=en">YouTube · Audience</a>
+<a class="source" href="https://www.dashsocial.com/blog/best-time-to-post-on-facebook">Dash Social · Reels</a>
+<a class="source" href="https://buffer.com/resources/best-time-to-post-on-facebook/">Buffer · Facebook</a>
+<a class="source" href="https://sproutsocial.com/insights/best-times-to-post-on-facebook/">Sprout · Facebook</a>
+<a class="source" href="https://sproutsocial.com/insights/best-times-to-post-on-social-media-uk/">Sprout · UK</a>
+<a class="source" href="https://sproutsocial.com/insights/?p=199344">Sprout · Australia</a>
+<a class="source" href="https://about.fb.com/news/2025/06/making-it-easier-to-create-videos-on-facebook/">Meta · Video changes</a>
+<a class="source" href="https://news.gov.bc.ca/releases/2026AG0013-000209">BC · Vancouver time</a>
+<a class="source" href="https://www.alberta.ca/albertas-new-time-system-abt">Alberta · Calgary time</a>
+<a class="source" href="https://news.gov.mb.ca/news/print%2Cindex.html?item=75397&amp;posted=2026-09-17">Manitoba · Winnipeg time</a>
+</details>
 </div>
 <script>
 const byId=id=>document.getElementById(id)
@@ -894,94 +936,157 @@ byId('saveBoard').onclick=()=>{
 }
 showPost()
 const markets=[
- ['US · New York','America/New_York'],['US · Los Angeles','America/Los_Angeles'],
- ['Canada · Toronto','America/Toronto'],['Canada · Vancouver','America/Vancouver'],
- ['UK · London','Europe/London'],['Australia · Sydney','Australia/Sydney'],
- ['Australia · Perth','Australia/Perth'],['Sri Lanka · Colombo','Asia/Colombo']
+ ['US · New York','America/New_York'],['US · Chicago','America/Chicago'],
+ ['US · Denver','America/Denver'],['US · Phoenix','America/Phoenix'],
+ ['US · Los Angeles','America/Los_Angeles'],['US · Anchorage','America/Anchorage'],['US · Honolulu','Pacific/Honolulu'],
+ ['UK · London','Europe/London'],
+ ['Canada · St. John’s','America/St_Johns'],['Canada · Halifax','America/Halifax'],
+ ['Canada · Toronto','America/Toronto'],['Canada · Winnipeg','America/Winnipeg'],
+ ['Canada · Calgary','America/Edmonton'],['Canada · Vancouver','America/Vancouver'],
+ ['Australia · Sydney','Australia/Sydney'],['Australia · Melbourne','Australia/Melbourne'],
+ ['Australia · Brisbane','Australia/Brisbane'],['Australia · Adelaide','Australia/Adelaide'],
+ ['Australia · Darwin','Australia/Darwin'],['Australia · Perth','Australia/Perth'],
+ ['Sri Lanka · Colombo','Asia/Colombo']
 ]
-const week=byId('week'),audience=byId('audience')
-markets.forEach(([city],i)=>audience.add(new Option(city,i)))
+const sri='Asia/Colombo',week=byId('week'),audience=byId('audience')
+markets.forEach(([city,zone])=>audience.add(new Option(city,zone)))
 audience.add(new Option('Compare separate local slots','all'))
-week.value=today
-// First-ranked local hour for each weekday, Sunday through Saturday.
-const schedule=[
- ['YouTube videos',[10,9,9,7,17,12,12],0],
- ['YouTube Shorts',[19,20,20,19,19,16,19],5],
- ['Facebook videos & Reels',[10,21,8,8,9,8,22],4]
+const dayMs=86400000,hourMs=3600000
+const formats=[
+ ['YouTube · Long videos',[10,9,9,7,17,12,12],[9,22,11,15,18,11,10],0],
+ ['YouTube · Shorts',[19,20,20,19,19,16,19],[20,17,21,20,20,18,11],5],
+ ['Facebook · Long videos',[10,9,8,8,9,8,10],[12,12,12,12,12,12,12],4],
+ ['Facebook · Short Reels',[12,12,12,12,12,12,12],[10,9,8,8,9,8,10],4]
 ]
-function zoneFor(zone,instant){
- // British Columbia changed to year-round UTC−7 in March 2026.
- return zone==='America/Vancouver' && instant>=Date.UTC(2026,2,8,10)?'Etc/GMT+7':zone
-}
+const clocks=new Map()
 function wall(ms,zone){
- const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zoneFor(zone,ms),year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'})
- const t=Object.fromEntries(fmt.formatToParts(ms).map(p=>[p.type,+p.value]))
- return Date.UTC(t.year,t.month-1,t.day,t.hour,t.minute)
+ // Support browsers with time-zone data predating the last spring change in these provinces.
+ if(zone==='America/Vancouver' && ms>=Date.UTC(2026,2,8,10))return ms-7*hourMs
+ if(zone==='America/Edmonton' && ms>=Date.UTC(2026,2,8,9))return ms-6*hourMs
+ if(zone==='America/Winnipeg' && ms>=Date.UTC(2026,2,8,8))return ms-5*hourMs
+ if(!clocks.has(zone))clocks.set(zone,new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}))
+ const t=Object.fromEntries(clocks.get(zone).formatToParts(ms).map(p=>[p.type,+p.value]))
+ return Date.UTC(t.year,t.month-1,t.day,t.hour,t.minute,t.second)
 }
 function instantAt(target,zone){
  let ms=target
- for(let i=0;i<3;i++){
-   const error=target-wall(ms,zone)
-   if(!error)break
-   ms+=error
+ for(let i=0;i<4;i++){
+  const error=target-wall(ms,zone)
+  if(!error)return ms
+  ms+=error
  }
- return ms
+ throw Error('Unavailable local time')
 }
-function localLabel(ms,zone){
- const local=new Date(wall(ms,zone))
- const day=local.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'})
- const hour=local.toLocaleTimeString('en-US',{timeZone:'UTC',hour:'numeric',minute:'2-digit',hour12:true})
- return day+' · '+hour
+function releaseAt(day,zone,f,alt=false){
+ const weekday=new Date(day).getUTCDay()
+ const uk=zone==='Europe/London',au=zone.startsWith('Australia/')
+ // Regional studies describe national windows on a fixed GMT or AEST clock.
+ if(f>=2 && (uk||au) && ((f===2)!==alt)){
+  return day+(uk?18:weekday===6?0:9)*hourMs
+ }
+ const local=f>=2&&(uk||au)?(weekday===6?7:8):formats[f][alt?2:1][weekday]
+ return instantAt(day+local*hourMs,zone)
+}
+const dateStamp=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'2-digit',month:'short',year:'numeric'})
+function stamp(ms,zone){
+ const d=new Date(wall(ms,zone))
+ return [d.toISOString().slice(11,16),dateStamp.format(d)]
+}
+function node(tag,str,cls){
+ const e=document.createElement(tag)
+ if(str)e.textContent=str
+ if(cls)e.className=cls
+ return e
+}
+function clock(ms,zone,place){
+ const box=node(place?'div':'td','',place?'clock':'')
+ if(zone===sri)box.classList.add('slTime')
+ const [time,date]=stamp(ms,zone)
+ if(place)box.append(node('b',place))
+ box.append(node('strong',time),node('span',date))
+ return box
+}
+function grid(labels){
+ const table=node('table','','slotTable'),tr=table.createTHead().insertRow()
+ labels.forEach(label=>tr.append(node('th',label)))
+ table.createTBody()
+ return table
 }
 function showTimes(){
- const slots=byId('slots')
+ const slots=byId('slots'),day=week.valueAsNumber,zone=audience.value,compare=zone==='all'
  slots.replaceChildren()
- if(!week.valueAsDate||!week.validity.valid){slots.textContent='Select a valid publication date.';return}
- const comparison=audience.value==='all'
- const day=week.valueAsDate.getUTCDay()
- for(const [name,hours,peak] of schedule){
-   const target=week.valueAsNumber+hours[day]*3600000
-   const card=document.createElement('section')
-   const heading=document.createElement('h2')
-   heading.textContent=name
-   card.append(heading)
-   const sri='Asia/Colombo'
-   const release=comparison?null:instantAt(target,markets[+audience.value][1])
-   if(!comparison){
-     const summary=document.createElement('p')
-     summary.textContent='Schedule in Sri Lanka · '+localLabel(release,sri)
-     summary.className='slTime'
-     card.append(summary)
+ byId('planNote').textContent=compare?'Today uses Colombo’s date. Each row is a separate release option on the date selected in that city. Choose one target for a single worldwide release.':'Each format shows one worldwide release. Open the city list to see that same moment abroad, or compare the next seven days.'
+ if(!Number.isFinite(day)||!week.validity.valid){slots.textContent='Choose a valid audience date from 2026 to 2099.';return}
+ const now=Date.now()
+ formats.forEach(([title,primary,alternative,peak],f)=>{
+  const card=node('section')
+  card.append(node('h2',title),node('small',f<2?'YouTube format benchmark':'Facebook test time'))
+  slots.append(card)
+  if(compare){
+   const table=grid(['Audience','Local time','Sri Lanka'])
+   for(const [city,z] of markets){
+    const ms=releaseAt(day,z,f),row=table.tBodies[0].insertRow()
+    row.append(node('td',city),clock(ms,z),clock(ms,sri))
+    if(ms<=now)row.cells[0].append(node('span','Passed','past'))
    }
-   const best=document.createElement('button')
-   best.textContent='Weekly peak · '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][peak]+' '+(hours[peak]%12||12)+(hours[peak]<12?' AM':' PM')
-   best.disabled=day===peak
-   best.onclick=()=>{week.valueAsNumber+=((peak-day+7)%7)*86400000;showTimes()}
+   card.append(table)
+   return
+  }
+  const city=audience.selectedOptions[0].textContent
+  const ms=releaseAt(day,zone,f),alt=releaseAt(day,zone,f,true)
+  const pair=node('div','','pair')
+  pair.append(clock(ms,zone,city),clock(ms,sri,'Sri Lanka · Colombo'))
+  card.append(pair)
+  if(ms<=now)card.append(node('p','This release time has passed. Select a later date.','past'))
+  const priority=f>=2&&zone.startsWith('Australia/')?2:peak
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+  let next=day+(priority-new Date(day).getUTCDay()+7)%7*dayMs
+  if(releaseAt(next,zone,f)<=now)next+=7*dayMs
+  if(next<=Date.UTC(2099,11,31)&&releaseAt(next,zone,f)>now){
+   const best=node('button',(f<2?'Study peak':'Test first')+' · '+days[priority]+' '+stamp(releaseAt(next,zone,f),zone)[0])
+   best.disabled=day===next
+   best.onclick=()=>{useToday=false;week.valueAsNumber=next;showTimes();byId('slots').children[f].scrollIntoView()}
    card.append(best)
-   const head=document.createElement('div')
-   head.className='timeRow'
-   head.innerHTML=comparison?'<b>Audience</b><b>Local slot</b><b>Sri Lanka</b>':'<b>Location</b><b>Local time</b><b>From target</b>'
-   card.append(head)
-   for(const [city,zone] of markets){
-     const ms=comparison?instantAt(target,zone):release
-     const row=document.createElement('div')
-     row.className='timeRow'
-     const difference=Math.round((wall(ms,zone)-target)/60000)
-     const delta=difference===0?'Same time':(difference>0?'+':'−')+Math.floor(Math.abs(difference)/60)+'h'+(Math.abs(difference)%60?' 30m':'')
-     const values=[city,localLabel(ms,zone),comparison?localLabel(ms,sri):delta]
-     values.forEach((value,i)=>{
-       const cell=document.createElement(i===(comparison?2:1)?'strong':'span')
-       cell.textContent=value
-       row.append(cell)
-     })
-     if(!comparison&&zone===sri)row.classList.add('colombo')
-     card.append(row)
+  }
+  const test=node('details')
+  test.append(node('summary','Alternative time to test'))
+  const other=node('div','','pair')
+  other.append(clock(alt,zone,city),clock(alt,sri,'Sri Lanka · Colombo'))
+  test.append(other)
+  if(alt<=now)test.append(node('p','This alternative has passed.','past'))
+  const world=node('details'),view=grid(['Location','Local time','Sri Lanka'])
+  world.append(node('summary','Same release in all target countries'),view)
+  for(const [place,z] of markets){
+   const row=view.tBodies[0].insertRow()
+   row.append(node('td',place),clock(ms,z),clock(ms,sri))
+   if(z===zone)row.className='colombo'
+  }
+  const plan=node('details'),list=grid(['Day','Audience','Sri Lanka'])
+  plan.append(node('summary','Seven-day schedule'),list)
+  for(let n=0;n<7;n++){
+   const d=day+n*dayMs,t=releaseAt(d,zone,f)
+   const row=list.tBodies[0].insertRow(),wd=new Date(d).getUTCDay()
+   const label=node('td',days[wd])
+   if(wd===priority){
+    row.className='colombo'
+    label.append(node('span',f<2?'Study peak':'Test first'))
    }
-   slots.append(card)
- }
+   if(t<=now)label.append(node('span','Passed','past'))
+   row.append(label,clock(t,zone),clock(t,sri))
+  }
+  card.append(test,world,plan)
+ })
 }
-week.oninput=audience.onchange=showTimes
-showTimes()
+function setToday(){
+ const zone=audience.value==='all'?sri:audience.value
+ week.value=new Date(wall(Date.now(),zone)).toISOString().slice(0,10)
+ showTimes()
+}
+let useToday=true
+byId('targetToday').onclick=()=>{useToday=true;setToday()}
+week.oninput=()=>{useToday=false;showTimes()}
+audience.onchange=()=>useToday?setToday():showTimes()
+setToday()
 </script>
 <script type="application/json" id="academy-data">
 [
