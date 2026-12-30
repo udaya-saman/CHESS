@@ -8,8 +8,8 @@
 input{color-scheme:dark;background:#102f33;border:1px solid #45746c;border-radius:9px;padding:9px;color:inherit;font:inherit;max-width:100%}
 button:disabled{opacity:.4;cursor:default}
 #videos article{row-gap:0}
-.score{grid-column:1/-1;min-width:0;margin:18px 0 0;padding:12px;border:1px solid #35615c;border-radius:12px}
-.score pre{font:14px/1.55 monospace;max-height:240px;overflow:auto}
+.score{min-width:0;margin:18px 0 0;padding:12px;border:1px solid #35615c;border-radius:12px}
+.score pre{margin-bottom:0;font:14px/1.55 monospace;max-height:240px;overflow:auto}
 .score p{font-size:14px;margin:6px 0}
 .score a,.source{background:none;border:none;text-decoration:underline;color:#65edc6;padding:0}
 #postGrid{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:20px}
@@ -479,7 +479,14 @@ Learn how the London System develops the dark-squared bishop, why a bishop on g2
 
 Follow the bishop through the opening, then pause at the Sicilian and pick your next move. Which reply to 1.e4 gives you the most trouble?
 
-#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>After 1.e4 c5, what would you play to defend e4 without moving the d-pawn?</pre></div></section></article><script>let story=0,platform=0;function show(){document.querySelectorAll('article').forEach((a,i)=>{a.hidden=i!==story;a.querySelectorAll('.platform').forEach((p,j)=>p.hidden=j!==platform)});document.querySelectorAll('nav button').forEach((a,i)=>a.classList.toggle('on',i===platform))}async function copyField(b){let el=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(el);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Copied':'Select & copy'}setTimeout(()=>b.textContent='Copy',1700)}show()
+#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>After 1.e4 c5, what would you play to defend e4 without moving the d-pawn?</pre></div></section></article><script>let story=0,platform=0;
+const scoreBoxes=[]
+function show(){
+ const footer=document.getElementById('videoPGN')
+ if(footer && scoreBoxes[story] && footer.firstElementChild!==scoreBoxes[story]){
+   footer.replaceChildren(scoreBoxes[story])
+ }
+ document.querySelectorAll('article').forEach((a,i)=>{a.hidden=i!==story;a.querySelectorAll('.platform').forEach((p,j)=>p.hidden=j!==platform)});document.querySelectorAll('nav button').forEach((a,i)=>a.classList.toggle('on',i===platform))}async function copyField(b){let el=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(el);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Copied':'Select & copy'}setTimeout(()=>b.textContent='Copy',1700)}show()
 document.getElementById('gallery').ontoggle=function(){
 let box=document.getElementById('covers');if(!this.open||box.childElementCount)return;
 document.querySelectorAll('article').forEach((article,i)=>{
@@ -492,7 +499,7 @@ else{
 }
 b.append(im,article.querySelector('h2').textContent);
 b.onclick=()=>{story=i;document.querySelector('select').value=i;this.open=false;show();document.querySelector('nav').scrollIntoView()};box.append(b)})
-}</script></div>
+}</script><footer id="videoPGN" aria-label="PGN"></footer></div>
 <style>
 #academy .layout{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:18px;align-items:start}
 #academy .filters{display:grid;gap:10px}
@@ -579,7 +586,9 @@ document.querySelectorAll('#videos article').forEach((article,i)=>{
  const box=document.createElement('div')
  box.className='score'
  box.innerHTML='<header><b>PGN</b><button onclick="copyField(this)">Copy</button></header><pre tabindex="0"></pre><p></p><details><summary>Load a PGN for this video</summary><p>Stored in this browser only. Check that the score matches this edit.</p><input aria-label="Load PGN" type="file" accept=".pgn"><button>Remove local PGN</button></details>'
- article.append(box)
+ // Keep the copyable score below the source and local-file controls.
+ box.append(box.querySelector('header'),box.querySelector('pre'))
+ scoreBoxes.push(box)
  const input=box.querySelector('input'),remove=box.querySelector('details button')
  function render(local){
    const [score,note,url]=local?[local,'Local file • unverified']:scores[i]||['','No matching PGN available.']
@@ -608,6 +617,7 @@ document.querySelectorAll('#videos article').forEach((article,i)=>{
  }
  remove.onclick=()=>{try{localStorage.removeItem(key)}catch{}render('')}
 })
+show()
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Colombo'}).format(new Date())
 const date=byId('day')
 date.value=today<date.min?date.min:today>date.max?date.max:today
