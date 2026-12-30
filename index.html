@@ -833,29 +833,47 @@ show()
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Colombo'}).format(new Date())
 const date=byId('day')
 date.value=today<date.min?date.min:today>date.max?date.max:today
-// Original geometric chess symbols in a 100 × 100 design space.
-const symbols={
- P:['M24 88Q24 78 32 73L40 52C17 39 28 12 50 12C72 12 83 39 60 52L68 73Q76 78 76 88Z','M37 55H63'],
- R:['M18 12H33V26H43V12H57V26H67V12H82V39L69 48V73L79 80V89H21V80L31 73V48L18 39Z','M32 47H68 M31 73H69'],
- B:['M17 89Q17 75 36 69L39 59C17 45 34 24 50 7C66 24 83 45 61 59L64 69Q83 75 83 89Z','M65 25L48 43 M37 64H63'],
- Q:['M21 89V79L29 70L12 24L36 42L50 10L64 42L88 24L71 70L79 79V89Z','M29 69H71 M27 79H73'],
- K:['M46 6H54V14H65V22H54V35C76 21 94 37 82 56L70 72L78 80V89H22V80L30 72L18 56C6 37 24 21 46 35V22H35V14H46Z','M50 36V54 M31 71H69'],
- N:['M17 89Q18 71 40 59L49 46L31 54L19 51L12 41L34 21L33 7L49 16C74 17 87 39 81 72L85 89Z','M36 32L39 31 M24 78H76']
-}
+// Shared post artwork. Use FEN case and a 90-unit square for boards and lesson cards.
+// Paths follow the supplied silhouettes. Openings show the underlying square.
+const pieceShapes=(()=>{
+ const foot='M18 81V76.8C18 70.7 23.5 65.8 30.5 65.8H59.5C66.5 65.8 72 70.7 72 76.8V81Z'
+ const pedestal='M17.4 81V73.8C17.4 67.4 23.6 62.5 31.2 62.5H58.8C66.4 62.5 72.6 67.4 72.6 73.8V81Z'
+ const inset='M20.8 77.6V74C20.8 69.2 25.8 65.9 31.5 65.9H58.5C64.2 65.9 69.2 69.2 69.2 74V77.6Z'
+ const pieces={}
+ function add(id,black,outer,inner){
+  pieces[id.toLowerCase()]=[new Path2D(black+foot)]
+  // Separate paths avoid seams where the body joins the base.
+  pieces[id]=[new Path2D(outer),new Path2D(inner),new Path2D(pedestal),new Path2D(inset)]
+ }
+ pieces.p=[new Path2D('M39.5 40.3A10.9 10.9 0 1 1 50.5 40.3L58.1 44.8L56.9 49.7H50.6Q50.6 60.5 59.1 66.1Q67.4 71.7 67.5 81H22.5Q22.6 71.7 30.9 66.1Q39.4 60.5 39.4 49.7H33.1L31.9 44.8Z')]
+ pieces.P=[
+  new Path2D('M34.5 41.4A13.2 13.2 0 1 1 55.5 41.4L60.2 44Q60 50.8 57.1 53.4H53.5Q54.3 58.6 60.2 63Q68.1 69.6 67.5 81H22.5Q21.9 69.6 29.8 63Q35.7 58.6 36.5 53.4H32.9Q30 50.8 29.8 44Z'),
+  new Path2D('M40 42.5A9.9 9.9 0 1 1 50 42.5L56.5 46L55.4 50H50Q49.4 59.3 57.7 65.6Q63.3 70.1 64 77.6H26Q26.7 70.1 32.3 65.6Q40.6 59.3 40 50H34.6L33.5 46Z')]
+ add('R','M25 18.5Q28.5 16.9 31.7 17.1L33.5 24.7H39.5L40.6 16Q45 15.1 49.4 16L50.5 24.7H56.5L58.3 17.1Q61.5 16.9 65 18.5L64.2 29Q63.5 37.3 55 37.3H35Q26.5 37.3 25.8 29ZM31.4 40.5H58.6L63.2 62.6H26.8Z',
+ 'M23.5 20Q29.4 16.8 35.5 17.4L36.8 22.6L37.5 16.4Q45 14.7 52.5 16.4L53.2 22.6L54.5 17.4Q60.6 16.8 66.5 20L65.3 31Q64.8 36 60.8 38.9L65.7 65H24.3L29.2 38.9Q25.2 36 24.7 31Z',
+ 'M27 22L32.7 20.8L34.4 27H40L40.9 19.4Q45 18.8 49.1 19.4L50 27H55.6L57.3 20.8L63 22L62 31Q61 37 55.2 37H34.8Q29 37 28 31ZM32.3 40.5H57.7L62 62.5H28Z')
+ add('N','M28.8 62.6C31 50 50.4 47 43.3 36.1Q38.7 43.7 32 43.9Q29 44.3 27.4 48.6C22.7 50.7 12.1 46.8 15.9 41.4Q23.5 31.5 25.7 24.6Q27.2 20.8 31.7 17.4Q33.1 14.8 33.5 11.8Q34.2 7.2 41.6 16.3C61.1 17.8 74.5 39 62.8 62.6Z',
+ 'M26.5 64Q28.5 52.6 38.9 44.8L42 41Q38 45.1 33 45.5Q30.7 45.5 29.6 49.2C25 54.8 9.4 47.9 13.6 40.9Q21.4 30.8 24 23.2Q26 19.4 30 16.1C31.7 8.2 35.7 8 39.5 11.7L43 14.5C64 16.5 74.2 40 62 64Z',
+ 'M30.1 62.5C34.6 50 51.2 46.7 43.1 35.7Q39.4 41.6 32.5 42.3Q29.1 42.6 26.9 46.7C25 49.3 14.2 45.8 16.8 42Q25.2 30.5 27 24Q28.5 20.4 32.9 18Q33.9 15.5 34.7 13.6Q35.5 12 40.5 17.8C59.3 18.5 70.8 40.6 59.3 62.5Z')
+ add('B','M31.4 62.6Q17.1 43.8 36.3 23.5C31.8 10.2 48.8 4.2 52.1 17.5C54.7 26.5 42.3 33 41.2 49H46.3Q48.7 36.5 56 27Q73.2 44 58.6 62.6Z',
+ 'M29 64Q16.2 43.6 35.2 24C32.6 6.4 53.3 4.8 55 24Q74.3 44.1 61 64Z',
+ 'M32 62.5Q19.8 44.4 38.9 25.4C35.1 10.2 52.3 9.2 51.5 22.5Q51.8 24.6 47 32.4Q41.8 41 41 49.4H46.2Q48.4 38.4 54.1 29Q69.4 46.1 58 62.5Z')
+ add('Q','M27 62.6L15.8 31.5A5.8 5.8 0 1 1 21 29.9L31.3 42.3L31.7 21.7A6.1 6.1 0 1 1 36.8 21.7L45 41.8L53.2 21.7A6.1 6.1 0 1 1 58.3 21.7L58.7 42.3L69 29.9A5.8 5.8 0 1 1 74.2 31.5L63 62.6Z',
+ 'M26.7 65L16.1 35.4A8.5 8.5 0 1 1 28 30.1L29.6 32.8L29.6 25.8A8.95 8.95 0 1 1 42.4 24L45 31L47.6 24A8.95 8.95 0 1 1 60.4 25.8L60.4 32.8L62 30.1A8.5 8.5 0 1 1 73.9 35.4L63.3 65Z',
+ 'M29.6 62.5L18.9 32.5A5.15 5.15 0 1 1 24.1 30.3L32.8 42.5L32.8 24A5.55 5.55 0 1 1 38.9 23L45 41.4L51.1 23A5.55 5.55 0 1 1 57.2 24L57.2 42.5L65.9 30.3A5.15 5.15 0 1 1 71.1 32.5L60.4 62.5Z')
+ add('K','M28 62.6C24.2 55.5 11.9 51 13.8 39.1Q16.4 20.3 41.7 28.4L40.6 22.9H35.4V14.3H41V8.8H49V14.3H54.6V22.9H49.4L48.3 28.4Q73.6 20.3 76.2 39.1C78.1 51 65.8 55.5 62 62.6ZM38.8 51.2V40Q31.6 35.2 28.5 40Q25.5 43.7 35.6 51.2ZM51.2 51.2V40Q58.4 35.2 61.5 40Q64.5 43.7 54.4 51.2Z',
+ 'M27 64C20.8 55 10.9 52.6 12.3 40Q14.9 22.1 32.4 24V13.7H38V8.4H52V13.7H57.6V24Q75.1 22.1 77.7 40C79.1 52.6 69.2 55 63 64ZM35.5 49L31 44Q29 40 35.5 43ZM54.5 49L59 44Q61 40 54.5 43Z',
+ 'M29 62.5C23 54.1 14.2 51 15.7 40Q19 22.5 41.3 30.1L40 22.9H35.9V17H41.4V11.7H48.6V17H54.1V22.9H50L48.7 30.1Q71 22.5 74.3 40C75.8 51 67 54.1 61 62.5ZM39 53V40.5Q32 35.4 28.6 40Q25.1 44 35.9 53ZM51 53V40.5Q58 35.4 61.4 40Q64.9 44 54.1 53Z')
+ return pieces
+})()
 function drawPiece(c,key,x,y,size){
- const [outline,detail]=symbols[key.toUpperCase()],white=key===key.toUpperCase()
  c.save()
  c.translate(x-size/2,y-size/2)
- c.scale(size/100,size/100)
- c.lineJoin=c.lineCap='round'
- c.fillStyle=white?'#fffcf0':'#09212a'
- c.strokeStyle=white?'#09212a':'#fff7e3'
- const shape=new Path2D(outline)
- c.lineWidth=white?7:4
- c.stroke(shape)
- c.fill(shape)
- c.lineWidth=4
- c.stroke(new Path2D(detail))
+ c.scale(size/90,size/90)
+ pieceShapes[key].forEach((path,i)=>{
+  c.fillStyle=i%2?'#fff':key===key.toLowerCase()?'#363636':'#333'
+  c.fill(path,'evenodd')
+ })
  c.restore()
 }
 function surface(label){
@@ -881,7 +899,7 @@ function drawBoard(fen,side){
      const x=76+116*f,y=94+116*r
      c.fillStyle=(f+r)%2?'#519988':'#f4ecd7'
      c.fillRect(x,y,116,116)
-     if(s!=='.')drawPiece(c,s,x+58,y+58,109)
+     if(s!=='.')drawPiece(c,s,x+58,y+58,116)
      f++
    }
    lettering(c,'abcdefgh'[r],134+r*116,1051,30,'#a8e4cc')
@@ -936,7 +954,7 @@ function drawLesson(day,title){
    c.beginPath()
    c.roundRect(x-size/2+3,523-size/2,size-6,size-6,22)
    c.fill()
-   drawPiece(c,icons[i],x,520,size*.85)
+   drawPiece(c,icons[i],x,520,size-6)
  }
  lettering(c,example,540,797,72,'#ffdc96')
  const words=tip.split(' ')
