@@ -1,5 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chess Unfolds • Publishing desk</title>
 <style>*{box-sizing:border-box}body{background:#061c20;color:#fff8e7;font:16px/1.5 system-ui;margin:0 auto;max-width:1060px;padding:28px 3%}h1,h2{font:700 clamp(28px,4vw,44px)/1.2 Georgia;margin:12px 0}h2{font-size:28px}small,summary,b{color:#61edc7}header{display:flex;align-items:center;justify-content:space-between;gap:12px}button,select,a{font:inherit;border:1px solid #35615c;border-radius:9px;background:#102f33;color:#fffaea;padding:9px 14px;cursor:pointer;text-decoration:none}select{max-width:100%}button:hover,a:hover,button.on{background:#65edc6;color:#062423}article{display:grid;grid-template-columns:32% minmax(0,1fr);gap:4%;margin-top:24px}img{width:100%;border-radius:14px;display:block;margin-bottom:16px}section{padding:22px;background:#0c2b30;border-radius:18px;min-width:0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px;color:#f9f6e9}aside{overflow-wrap:anywhere;color:#b3cfca}details{border-top:1px solid #315053;padding:13px 0}summary{cursor:pointer}button{font-size:14px;font-weight:600}nav{display:flex;flex-wrap:wrap;gap:8px}aside a{display:inline-block;font-size:14px}p{color:#bfd8d3}aside img.portrait{max-width:218px} [hidden]{display:none!important} @media(max-width:700px){article{display:block}aside{margin-bottom:18px}aside img{max-width:300px}aside img.portrait{max-width:150px}section{padding:14px}pre{font-size:15px}}#gallery{margin-top:14px}#covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin-top:16px}#covers button{padding:6px;align-self:start}#covers img{margin-bottom:6px;border-radius:6px}#when .slTime{color:#ffdf98;font-weight:700}#when .colombo{background:#163d3c}#slots button{margin-bottom:12px}#when label{display:inline-block;max-width:100%;margin-right:10px}
+#latestCovers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,2vw,22px);max-width:650px;margin:0 0 24px}
+#latestCovers button,#latestCovers a{display:block;width:100%;text-align:center;font-weight:650;font-size:clamp(12px,2vw,16px)}
+#latestCovers button{padding:0;overflow:hidden;border-radius:12px;margin-bottom:7px}
+#latestCovers img{border-radius:0;margin:0;aspect-ratio:9/16;object-fit:contain;background:#04181a}
+#latestCovers span{display:flex;align-items:center;justify-content:center;min-height:3.6em;padding:4px;line-height:1.2}
+#latestCovers a{padding:8px 0;color:#8df6d9}
+#latestCovers a:hover{background:#205048}
 </style>
 <small>CHESS UNFOLDS &nbsp; / &nbsp; PUBLISHING DESK</small><style>
 .deskTabs,.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;align-items:center}
@@ -59,7 +66,7 @@ canvas{display:block;width:100%;border-radius:12px;margin-bottom:10px}
 <div id="moveNotice" role="status"></div>
 <p hidden id="storageWarning">Browser storage is unavailable. Changes may last only until you reload.</p>
 <div id="videos">
-<h1>9 long videos &amp; 33 reels</h1><p>Search or choose a title. Tick the box to move it to Completed. Choose YouTube or Facebook to copy a pinned comment just above the PGN. First edits and cinematic cuts of the same story are alternatives.</p><p id="allDone" hidden>All videos and reels are complete. Untick an item in Completed to bring it back.</p>
+<h1>9 long videos &amp; 33 reels</h1><h2 id="recent-heading">Latest thumbnails</h2><div id="latestCovers" aria-labelledby="recent-heading"></div><p>Search or choose a title. Tick the box to move it to Completed. Choose YouTube or Facebook to copy a pinned comment just above the PGN. First edits and cinematic cuts of the same story are alternatives.</p><p id="allDone" hidden>All videos and reels are complete. Untick an item in Completed to bring it back.</p>
 <div id="pendingTools"><div class="bar"><input id="videoSearch" type="search" placeholder="Search" aria-label="Search videos and reels" aria-controls="videoPicker covers" autocomplete="off">
 <select id="videoPicker" aria-label="Choose a video" onchange="story=+this.value;show()"><option value="0">06:00 • The Last Pawn</option><option value="1">40:00 • Choosing a chess opening</option><option value="2">06:00 • Eight chess endgames</option><option value="3">Reel • Stafford Gambit • Two bishops</option><option value="4">Reel • Stafford Gambit</option><option value="5">Reel • Norway Chess · first edit</option><option value="6">Reel • Knight promotion</option><option value="7">Reel • King’s Gambit</option><option value="8">Reel • Kasparov’s Immortal</option><option value="9">Reel • Queen sacrifice</option><option value="10">Reel • Halloween Gambit</option><option value="11">Reel • Knight windmill · first edit</option><option value="12">Reel • Légal’s Mate · first edit</option><option value="13">Reel • Knight sacrifice</option><option value="14">Reel • Oslo Bishop</option><option value="15">Reel • Légal’s Mate · cinematic</option><option value="16">Reel • Knight Windmill · cinematic</option><option value="17">Reel • Qg3 V2</option><option value="18">Reel • Queen Fork</option><option value="19">Reel • Lasker Trap</option><option value="20">Reel • Hidden Check</option><option value="21">Reel • One Pawn Left</option><option value="22">Reel • Triple Fork</option><option value="23">Reel • Second Offer</option><option value="24">Reel • Stalemate</option><option value="25">Reel • Open File</option><option value="26">Reel • Bishop Trap V3</option><option value="27">Reel • Queen Trap V2</option><option value="28">Reel • King Chase</option><option value="29">Reel • Two Squares</option><option value="30">Reel • Carlsen</option><option value="31">Reel • Scholars Mate</option><option value="32">06:00 • The Extra Pawn</option><option value="33">10:26 • 8 Deadly Traps for White</option><option value="34">08:51 • Basic Chess Openings Explained</option><option value="35">14:26 • The Ponziani Opening</option><option value="36">12:00 • The Ruy Lopez</option><option value="37">Reel • The Last Soldier</option><option value="38">12:02 • 8 Deadly Traps for Black</option><option value="39">Reel • Englund Gambit</option><option value="40">Reel • Dutch Defence · Bishop Trap</option><option value="41">Reel • Ruby Queen · Dutch Defence</option></select>
 <label class="checkAction" title="Mark completed"><input type="checkbox" id="markDone"><span>Mark completed</span></label></div>
@@ -638,6 +645,31 @@ function show(){
   if(item.i===selected)item.article.querySelectorAll('.platform').forEach((p,j)=>p.hidden=j!==platform)
  }
  detail.querySelectorAll('nav button').forEach((a,i)=>a.classList.toggle('on',i===platform))
+}
+for(const item of catalog.slice(-3).reverse()){
+ const tile=document.createElement('div'),button=document.createElement('button')
+ const label=document.createElement('span'),im=item.image.cloneNode()
+ im.loading='eager'
+ label.textContent=item.title.split(' · ')[0]
+ button.append(im,label)
+ button.onclick=()=>{
+  if(item.time){
+   document.querySelector('[data-panel="completed"]').click()
+   openItem=item.i
+   historyList.hidden=true
+   document.getElementById('returnList').hidden=false
+   document.getElementById('restoreCurrent').checked=true
+  }else{
+   videoSearch.value=''
+   story=item.i
+   gallery.open=false
+   refresh()
+  }
+  show()
+  detail.scrollIntoView({block:'start'})
+ }
+ tile.append(button,item.article.querySelector('a[download]').cloneNode(true))
+ document.getElementById('latestCovers').append(tile)
 }
 function card(item,done){
  const row=document.createElement('div'),label=document.createElement('label')
