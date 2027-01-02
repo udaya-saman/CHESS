@@ -67,8 +67,23 @@ canvas{display:block;width:100%;border-radius:12px;margin-bottom:10px}
 #tKit .lessonAction,article .lessonAction{color:#91f4d5}
 #tKit .lessonAction:hover,article .lessonAction:hover{color:#062423}
 @media(max-width:540px){#pendingTools .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px}#pendingTools #videoSearch{grid-column:1/-1}#pendingTools #videoPicker{grid-column:1}#videoDetail img:not(.portrait){width:100%;max-width:100%}}
+</style><style>#videoDetail article.testing{display:flex;flex-direction:column;gap:8px}
+#videoDetail .testing aside{font-size:13px}
+#videoDetail .testing aside>*{display:none}
+.pairGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.pair{display:flex;flex-direction:column;min-width:0;background:#061e21;border:1px solid #305654;border-radius:14px;overflow:hidden}
+.pairGrid .pair a:first-child{display:block;margin:0;border:0;padding:0;border-radius:0;background:transparent}
+#tKit .pairGrid .pair img,#videoDetail .pairGrid .pair img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;margin:0;border-radius:0}
+.pairGrid .pair header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 13px 0}
+.pairGrid .pair b{font:700 12px system-ui;letter-spacing:.1em;color:#ffdb8f}
+.pairGrid .pair button{padding:6px 10px;font-size:13px}
+#videoDetail .pairGrid .pair pre,#tKit .pairGrid .pair pre{font:600 16px/1.4 system-ui;color:#fff8e7;margin:12px 13px 18px;padding:0;background:none;white-space:pre-wrap;flex:1}
+.pairGrid .pair a.savePair{display:block;padding:8px 10px;text-align:center;margin:0 13px 14px;font-size:14px;color:#78f5cd}
+.pairGrid .pair a.savePair:hover{color:#061e21}
+#tKit .pairGrid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+@media(max-width:760px){.pairGrid{grid-template-columns:1fr}#videoDetail .testing section{padding:12px}}
 </style><div id="videos">
-<h1>15 long videos &amp; 37 reels</h1><p>Search or choose a title. Tick the box to move it to Completed. Choose YouTube or Facebook to copy a pinned comment just above the PGN. First edits and cinematic cuts of the same story are alternatives.</p><details><summary>Beginner lessons and practice PGNs</summary><div class="lessonLinks"><a href="chess-setup.html">01 · How to Set Up a Chessboard Correctly</a><a href="legal-move.html">02 · What Is a Legal Chess Move? Check, Castling and Stalemate</a><a href="queen-trade.html">03 · Chess Piece Values</a><a href="game-phases.html">04 · The 3 Stages of Chess</a><a href="king-safety.html">05 · Can the King Take a Queen? Chess Checks and Castling Rules</a><a href="rook-bishop-queen.html">06 · How Rooks, Bishops and Queens Move</a></div></details><p id="allDone" hidden>All videos and reels are complete. Untick an item in Completed to bring it back.</p>
+<h1>15 long videos &amp; 37 reels</h1><p>Search or choose a title. Tick the box to move it to Completed. Choose YouTube for three title and thumbnail options per long video. Each option has its own copy and download buttons. First edits and cinematic cuts of the same story are alternatives.</p><details><summary>Beginner lessons and practice PGNs</summary><div class="lessonLinks"><a href="chess-setup.html">01 · How to Set Up a Chessboard Correctly</a><a href="legal-move.html">02 · What Is a Legal Chess Move? Check, Castling and Stalemate</a><a href="queen-trade.html">03 · Chess Piece Values</a><a href="game-phases.html">04 · The 3 Stages of Chess</a><a href="king-safety.html">05 · Can the King Take a Queen? Chess Checks and Castling Rules</a><a href="rook-bishop-queen.html">06 · How Rooks, Bishops and Queens Move</a></div></details><p id="allDone" hidden>All videos and reels are complete. Untick an item in Completed to bring it back.</p>
 <div id="pendingTools"><div class="bar"><input id="videoSearch" type="search" placeholder="Search" aria-label="Search videos and reels" aria-controls="videoPicker covers" autocomplete="off">
 <select id="videoPicker" aria-label="Choose a video" onchange="story=+this.value;show()"><option value="0">06:00 • The Last Pawn</option><option value="1">40:00 • Choosing a chess opening</option><option value="2">06:00 • Eight chess endgames</option><option value="3">Reel • Stafford Gambit • Two bishops</option><option value="4">Reel • Stafford Gambit</option><option value="5">Reel • Norway Chess · first edit</option><option value="6">Reel • Knight promotion</option><option value="7">Reel • King’s Gambit</option><option value="8">Reel • Kasparov’s Immortal</option><option value="9">Reel • Queen sacrifice</option><option value="10">Reel • Halloween Gambit</option><option value="11">Reel • Knight windmill · first edit</option><option value="12">Reel • Légal’s Mate · first edit</option><option value="13">Reel • Knight sacrifice</option><option value="14">Reel • Oslo Bishop</option><option value="15">Reel • Légal’s Mate · cinematic</option><option value="16">Reel • Knight Windmill · cinematic</option><option value="17">Reel • Qg3 V2</option><option value="18">Reel • Queen Fork</option><option value="19">Reel • Lasker Trap</option><option value="20">Reel • Hidden Check</option><option value="21">Reel • One Pawn Left</option><option value="22">Reel • Triple Fork</option><option value="23">Reel • Second Offer</option><option value="24">Reel • Stalemate</option><option value="25">Reel • Open File</option><option value="26">Reel • Bishop Trap V3</option><option value="27">Reel • Queen Trap V2</option><option value="28">Reel • King Chase · Pawn puzzle</option><option value="29">Reel • Two Squares</option><option value="30">Reel • Carlsen</option><option value="31">Reel • Scholars Mate</option><option value="32">06:00 • The Extra Pawn</option><option value="33">10:26 • 8 Deadly Traps for White</option><option value="34">08:51 • Basic Chess Openings Explained</option><option value="35">14:26 • The Ponziani Opening</option><option value="36">12:00 • The Ruy Lopez</option><option value="37">Reel • The Last Soldier</option><option value="38">12:02 • 8 Deadly Traps for Black</option><option value="39">Reel • Englund Gambit</option><option value="40">Reel • Dutch Defence · Bishop Trap</option><option value="41">Reel • Ruby Queen · Dutch Defence</option><option value="42">Reel • King Chase · Knight sacrifice</option><option value="43">Reel • Knight Bait · The e3 trap</option><option value="44">Reel • Halloween Gambit · The rook fork</option><option value="45">Reel • Eight-Move Trap · Englund Gambit</option><option value="46">08:00 • Academy 001 · Set up your first chessboard</option><option value="47">08:00 • Academy 002 · What counts as a move?</option><option value="48">07:00 • Academy 003 · The queen, the centre and a costly trade</option><option value="49">06:00 • Academy 004 · The three phases of a game</option><option value="50">08:00 • Academy 005 · What can the king safely take?</option><option value="51">09:18 • Academy 006 · Rooks, bishops and queens in traffic</option></select>
 <label class="checkAction" title="Mark completed"><input type="checkbox" id="markDone"><span>Mark completed</span></label></div>
@@ -128,7 +143,7 @@ Watch the journey from the opening to the final position against Gukesh in Oslo.
 04:00 A race on opposite wings
 04:43 The bishops trade
 05:00 One pawn left
-05:38 What should White play?</pre><details><summary>Hashtags</summary><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#MagnusCarlsen #Gukesh #ChessUnfolds #NorwayChess</pre></details><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>Norway Chess, Magnus Carlsen, Gukesh, Norway Chess 2026, passed pawn, bishop against knight, endgame puzzle, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>That pawn on g6 is two steps from home. Would you push it or chase the knight first?</pre></div></section></article><article hidden=""><aside><img alt="How to Choose a Chess Opening. 12 Options for White and Black" class="" decoding="async" loading="lazy" src="images/Opening_Guide.jpg"/><a download="Opening_Guide.jpg" href="images/Opening_Guide.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_Opening_Guide_Full_HD.mp4 • Also covers Chess_Unfolds_Opening_Guide.mp4</aside><section><small>40:00   /   LONG VIDEO</small><h2>Choosing a chess opening</h2><div class="platform"><p>The description includes chapters and hashtags.</p><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How to Choose a Chess Opening | 12 Options for White and Black</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Do you like attacking before move ten, or would you rather build a position your opponent struggles to break? Compare 12 chess openings for White and Black and find a first move that fits the way you play.
+05:38 What should White play?</pre><details><summary>Hashtags</summary><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#MagnusCarlsen #Gukesh #ChessUnfolds #NorwayChess</pre></details><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>Norway Chess, Magnus Carlsen, Gukesh, Norway Chess 2026, passed pawn, bishop against knight, endgame puzzle, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>That pawn on g6 is two steps from home. Would you push it or chase the knight first?</pre></div></section></article><article hidden=""><aside><img alt="How to Choose a Chess Opening. 12 Options for White and Black" class="" decoding="async" loading="lazy" src="images/Opening_Guide.jpg"/><a download="Opening_Guide.jpg" href="images/Opening_Guide.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_Opening_Guide_Full_HD.mp4 • Also covers Chess_Unfolds_Opening_Guide.mp4</aside><section><small>40:00   /   LONG VIDEO</small><h2>Choosing a chess opening</h2><div class="platform"><p>The description includes chapters and hashtags.</p><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How to Choose a Chess Opening for White and Black</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Do you like attacking before move ten, or would you rather build a position your opponent struggles to break? Compare 12 chess openings for White and Black and find a first move that fits the way you play.
 
 Start with the Italian Game and the Ruy Lopez, then see what you give up when you play the Vienna Gambit or King’s Gambit. Switch sides to compare the Sicilian Dragon, French, Caro-Kann and Scandinavian. The final section explores 1.d4, from the London System to the King’s Indian Defense.
 
@@ -212,7 +227,7 @@ Which opening would you try in your next game, and why?
 30:00 Queen’s Gambit
 32:00 Slav Defense
 34:00 King’s Indian Defense
-38:00 Build your repertoire</pre><details><summary>Hashtags</summary><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessOpenings #LearnChess #ChessUnfolds</pre></details><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>Chess openings, Opening repertoire, Chess for beginners, Chess strategy, Sicilian Defense, Queen’s Gambit, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>If you had to play one opening all month, would you go for the King’s Gambit or the London?</pre></div></section></article><article hidden=""><aside><img alt="8 Chess Endgames in 6 Minutes. When an Extra Pawn Backfires" class="" decoding="async" loading="lazy" src="images/Eight_Endgames.jpg"/><a download="Eight_Endgames.jpg" href="images/Eight_Endgames.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_Eight_Endgames.mp4</aside><section><small>06:00   /   LONG VIDEO</small><h2>Eight chess endgames</h2><div class="platform"><p>The description includes chapters and hashtags.</p><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>8 Chess Endgames in 6 Minutes | When an Extra Pawn Backfires</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Two knights can’t force checkmate against a lone king. So how can giving Black an extra pawn help White win?
+38:00 Build your repertoire</pre><details><summary>Hashtags</summary><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessOpenings #LearnChess #ChessUnfolds</pre></details><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>Chess openings, Opening repertoire, Chess for beginners, Chess strategy, Sicilian Defense, Queen’s Gambit, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>If you had to play one opening all month, would you go for the King’s Gambit or the London?</pre></div></section></article><article hidden=""><aside><img alt="8 Chess Endgames in 6 Minutes. When an Extra Pawn Backfires" class="" decoding="async" loading="lazy" src="images/Eight_Endgames.jpg"/><a download="Eight_Endgames.jpg" href="images/Eight_Endgames.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_Eight_Endgames.mp4</aside><section><small>06:00   /   LONG VIDEO</small><h2>Eight chess endgames</h2><div class="platform"><p>The description includes chapters and hashtags.</p><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>8 Chess Endgames in 6 Minutes</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Two knights can’t force checkmate against a lone king. So how can giving Black an extra pawn help White win?
 
 Work through eight chess endgames in six minutes, from the two-rook ladder mate to a position where Black has to promote. See how a king protects a pawn, how two bishops close the exits and why the color of the corner matters in a bishop and knight checkmate.
 
@@ -420,7 +435,7 @@ Watch the d-file each time the knight leaves d6. On the replay, see if you can n
 
 #ScholarsMate #ChessTactics #ChessShorts</pre><details><summary>Hashtags</summary><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ScholarsMate #ChessTactics #ChessShorts</pre></details><details><summary>Keywords / tags</summary><header><b>Keywords / tags</b><button onclick="copyField(this)">Copy</button></header><pre>scholar’s mate, Scholars Mate, Chess Unfolds</pre></details><header><b>YouTube pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>A bishop on c4 and a queen on h5 both aim at f7. How would you defend that square without losing time?</pre></div><div class="platform"><p>Hashtags are included in the caption. Keywords are separate.</p><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How would you defend f7?</pre><header><b>Caption</b><button onclick="copyField(this)">Copy</button></header><pre>Watch f7 in each position. Which defender can interrupt the queen’s route?
 
-#ScholarsMate #ChessTactics #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ScholarsMate #ChessTactics #ChessUnfolds</pre><details><summary>Topics / keywords</summary><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>Scholar’s Mate, Scholars Mate, chess puzzles, tactical ideas, Chess Unfolds</pre></details><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which of the four attacks on f7 fooled you the first time you saw it? Tell the story in a comment, like this reel and share it with a friend just starting chess.</pre></div></section></article><article hidden=""><aside><img alt="Two Knights vs a Pawn. Why the Extra Pawn Matters" decoding="async" loading="lazy" src="images/Extra_Pawn.jpg"/><a download="Extra_Pawn.jpg" href="images/Extra_Pawn.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Extra_Pawn_Full_HD.mp4</aside><section><small>06:00   /   LONG VIDEO</small><h2>The Extra Pawn</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Two Knights vs a Pawn | Why the Extra Pawn Matters</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Two knights have boxed in the king. What changes when a black pawn still has a move? Try the final position before you watch the promotion.
+#ScholarsMate #ChessTactics #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ScholarsMate #ChessTactics #ChessUnfolds</pre><details><summary>Topics / keywords</summary><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>Scholar’s Mate, Scholars Mate, chess puzzles, tactical ideas, Chess Unfolds</pre></details><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which of the four attacks on f7 fooled you the first time you saw it? Tell the story in a comment, like this reel and share it with a friend just starting chess.</pre></div></section></article><article hidden=""><aside><img alt="Two Knights vs a Pawn. Why the Extra Pawn Matters" decoding="async" loading="lazy" src="images/Extra_Pawn.jpg"/><a download="Extra_Pawn.jpg" href="images/Extra_Pawn.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Extra_Pawn_Full_HD.mp4</aside><section><small>06:00   /   LONG VIDEO</small><h2>The Extra Pawn</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Two Knights vs a Pawn | The Endgame Puzzle</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Two knights have boxed in the king. What changes when a black pawn still has a move? Try the final position before you watch the promotion.
 
 00:00 The extra pawn
 00:14 Two rooks • The ladder
@@ -434,7 +449,7 @@ Watch the d-file each time the knight leaves d6. On the replay, see if you can n
 
 #ChessEndgames #ChessUnfolds #ChessPuzzle</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessEndgames #ChessUnfolds #ChessPuzzle</pre><header><b>Keywords / tags</b><button onclick="copyField(this)">Copy</button></header><pre>two knights endgame, The Extra Pawn, chess training, Chess Unfolds</pre><header><b>YouTube pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Try 4...a1=N instead of 4...a1=Q in the last puzzle. White still has 5.Nf7#. Why does the pawn move matter more than the promotion?</pre></div><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Why can an extra pawn help the other side?</pre><header><b>Caption</b><button onclick="copyField(this)">Copy</button></header><pre>Two knights have boxed in the king. What changes when a black pawn still has a move? Try the final position before you watch the promotion.
 
-#ChessEndgames #ChessUnfolds #ChessPuzzle</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessEndgames #ChessUnfolds #ChessPuzzle</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Take Black’s last pawn off the board just before it promotes. Does the king have a legal move? Like this video, comment with your verdict and share it with a friend who enjoys endings.</pre></div></section></article><article hidden=""><aside><img alt="8 Chess Opening Traps for White. Can You Spot the Sacrifice?" decoding="async" loading="lazy" src="images/Eight_Traps_White.jpg"/><a download="Eight_Traps_White.jpg" href="images/Eight_Traps_White.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_8_Deadly_Traps_for_White_Full_HD_Fixed.mp4</aside><section><small>10:26   /   LONG VIDEO</small><h2>8 Deadly Traps for White</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>8 Chess Opening Traps for White | Can You Spot the Sacrifice?</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Would you give up your queen for a knight check? Follow eight opening traps and pause before each finish. Which defender would you have kept in place?
+#ChessEndgames #ChessUnfolds #ChessPuzzle</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessEndgames #ChessUnfolds #ChessPuzzle</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Take Black’s last pawn off the board just before it promotes. Does the king have a legal move? Like this video, comment with your verdict and share it with a friend who enjoys endings.</pre></div></section></article><article hidden=""><aside><img alt="8 Chess Opening Traps for White. Can You Spot the Sacrifice?" decoding="async" loading="lazy" src="images/Eight_Traps_White.jpg"/><a download="Eight_Traps_White.jpg" href="images/Eight_Traps_White.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_8_Deadly_Traps_for_White_Full_HD_Fixed.mp4</aside><section><small>10:26   /   LONG VIDEO</small><h2>8 Deadly Traps for White</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>8 Chess Opening Traps for White</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Would you give up your queen for a knight check? Follow eight opening traps and pause before each finish. Which defender would you have kept in place?
 
 00:00 The open file
 01:30 A dangerous mirror
@@ -447,7 +462,7 @@ Watch the d-file each time the knight leaves d6. On the replay, see if you can n
 
 #ChessTraps #ChessOpenings #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessTraps #ChessOpenings #ChessUnfolds</pre><header><b>Keywords / tags</b><button onclick="copyField(this)">Copy</button></header><pre>opening traps for White, 8 Deadly Traps for White, chess training, Chess Unfolds</pre><header><b>YouTube pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>In the Halloween line, 8...dxe5 lets White play 9.Qxf7#. What would you try to defend f7 instead?</pre></div><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Which of these eight traps would catch you as Black?</pre><header><b>Caption</b><button onclick="copyField(this)">Copy</button></header><pre>Would you give up your queen for a knight check? Follow eight opening traps and pause before each finish. Which defender would you have kept in place?
 
-#ChessTraps #ChessOpenings #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessTraps #ChessOpenings #ChessUnfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which of the eight traps would you most like to practise from Black’s side? Comment with its number and your defence, like this video and share it with your training friends.</pre></div></section></article><article hidden=""><aside><img alt="Chess Openings for Beginners. Bishop or Pawn First?" decoding="async" loading="lazy" src="images/Basic_Openings.jpg"/><a download="Basic_Openings.jpg" href="images/Basic_Openings.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_Basic_Chess_Openings_Explained_Full_HD.mp4</aside><section><small>08:51   /   LONG VIDEO</small><h2>Basic Chess Openings Explained</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Chess Openings for Beginners | Bishop or Pawn First?</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can one pawn move shut your bishop in? Compare d3 with Bc4, follow the pressure on f7, then try choosing a move against the Sicilian before the knight lands.
+#ChessTraps #ChessOpenings #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessTraps #ChessOpenings #ChessUnfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which of the eight traps would you most like to practise from Black’s side? Comment with its number and your defence, like this video and share it with your training friends.</pre></div></section></article><article hidden=""><aside><img alt="Chess Openings for Beginners. Bishop or Pawn First?" decoding="async" loading="lazy" src="images/Basic_Openings.jpg"/><a download="Basic_Openings.jpg" href="images/Basic_Openings.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_Basic_Chess_Openings_Explained_Full_HD.mp4</aside><section><small>08:51   /   LONG VIDEO</small><h2>Basic Chess Openings Explained</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Chess Openings for Beginners | Develop With a Plan</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can one pawn move shut your bishop in? Compare d3 with Bc4, follow the pressure on f7, then try choosing a move against the Sicilian before the knight lands.
 
 Learn how the London System develops the dark-squared bishop, why a bishop on g2 matters in the English Opening, and how Black can respond to e4. Which opening gives you trouble? Leave the first few moves in the comments.
 
@@ -465,13 +480,13 @@ Learn how the London System develops the dark-squared bishop, why a bishop on g2
 
 Follow the bishop through the opening, then pause at the Sicilian and pick your next move. Which reply to 1.e4 gives you the most trouble?
 
-#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>After 1.e4 c5, what would you play to defend e4 without moving the d-pawn?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Try moving the bishop from f1 to c4 before playing d3. Now reverse the order. What gets in the way? Comment with what you notice, like this guide and share it with a beginner friend.</pre></div></section></article><article hidden=""><aside><img alt="Ponziani Opening. Why Play c3 Before d4?" data-completion-key="images/Ponziani.jpg" decoding="async" loading="lazy" src="images/Ponziani-cover-cb0950e8.jpg"/><a download="Ponziani.jpg" href="images/Ponziani-cover-cb0950e8.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Ponziani_Opening_Full_HD.mp4</aside><section><small>14:26   /   LONG VIDEO</small><h2>The Ponziani Opening</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Ponziani Opening | Why Play c3 Before d4?</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>After 1.e4 e5 2.Nf3 Nc6, White plays 3.c3. That pawn supports d4 but takes a natural square away from the b1-knight.
+#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessOpenings #ChessForBeginners #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>After 1.e4 c5, what would you play to defend e4 without moving the d-pawn?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Try moving the bishop from f1 to c4 before playing d3. Now reverse the order. What gets in the way? Comment with what you notice, like this guide and share it with a beginner friend.</pre></div></section></article><article hidden=""><aside><img alt="Ponziani Opening. Why Play c3 Before d4?" data-completion-key="images/Ponziani.jpg" decoding="async" loading="lazy" src="images/Ponziani-cover-cb0950e8.jpg"/><a download="Ponziani.jpg" href="images/Ponziani-cover-cb0950e8.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Ponziani_Opening_Full_HD.mp4</aside><section><small>14:26   /   LONG VIDEO</small><h2>The Ponziani Opening</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Ponziani Opening Explained | A Guide for White</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>After 1.e4 e5 2.Nf3 Nc6, White plays 3.c3. That pawn supports d4 but takes a natural square away from the b1-knight.
 
 Compare Black’s replies ...Bc5, ...Nf6 and ...d5, then follow two practice games. Look for the pawn that reaches a8 and the queen that runs out of room.
 
 #Ponziani #ChessOpenings #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#Ponziani #ChessOpenings #ChessUnfolds</pre><header><b>Keywords / tags</b><button onclick="copyField(this)">Copy</button></header><pre>Ponziani Opening, chess opening for White, central pawn breaks, chess practice games, Chess Unfolds</pre><header><b>YouTube pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>After 3.c3 Nf6 4.d4 exd4, White can play 5.e5 before recapturing. Where would you put the f6-knight?</pre></div><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>What does White give up by playing c3?</pre><header><b>Caption</b><button onclick="copyField(this)">Copy</button></header><pre>Your knight wants c3. Your d-pawn wants support. Watch how White solves that problem in the Ponziani, then try playing the positions from Black’s side.
 
-#Ponziani #ChessOpenings #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#Ponziani #ChessOpenings #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>Which would you try against 3.c3, ...Nf6 or ...d5?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>That little pawn starts on d2 and makes it all the way to a8 in one variation. Can you trace its route? Like this lesson, comment with the squares and share it with a chess friend.</pre></div></section></article><article hidden=""><aside><img alt="Ruy Lopez Explained. Can White Win the e5-Pawn?" data-completion-key="images/Ruy.jpg" decoding="async" loading="lazy" src="images/Ruy-cover-245a29be.jpg"/><a download="Ruy.jpg" href="images/Ruy-cover-245a29be.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Ruy_Lopez_Full_HD.mp4</aside><section><small>12:00   /   LONG VIDEO</small><h2>The Ruy Lopez</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Ruy Lopez Explained | Can White Win the e5-Pawn?</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>The bishop on b5 attacks the knight defending e5. Does trading it off win a pawn? Try the capture, then look for Black’s queen reply.
+#Ponziani #ChessOpenings #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#Ponziani #ChessOpenings #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>Which would you try against 3.c3, ...Nf6 or ...d5?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>That little pawn starts on d2 and makes it all the way to a8 in one variation. Can you trace its route? Like this lesson, comment with the squares and share it with a chess friend.</pre></div></section></article><article hidden=""><aside><img alt="Ruy Lopez Explained. Can White Win the e5-Pawn?" data-completion-key="images/Ruy.jpg" decoding="async" loading="lazy" src="images/Ruy-cover-245a29be.jpg"/><a download="Ruy.jpg" href="images/Ruy-cover-245a29be.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_The_Ruy_Lopez_Full_HD.mp4</aside><section><small>12:00   /   LONG VIDEO</small><h2>The Ruy Lopez</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Ruy Lopez Explained | The Plan Behind Bb5</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>The bishop on b5 attacks the knight defending e5. Does trading it off win a pawn? Try the capture, then look for Black’s queen reply.
 
 Explore the Exchange Variation, an open e-file after castling and a longer attack that switches from the queenside to the kingside.
 
@@ -483,7 +498,7 @@ Pause before the pawn reaches c8. Which piece would you choose, and what happens
 
 #ChessPuzzle #Underpromotion #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessPuzzle #Underpromotion #ChessUnfolds</pre><header><b>Keywords / tags</b><button onclick="copyField(this)">Copy</button></header><pre>rook underpromotion, chess endgame, rook promotion, stalemate trap, pawn puzzle, The Last Soldier, Chess Unfolds</pre><header><b>YouTube pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>After 6.c8=Q Rc4+ 7.Qxc4, the queen covers a2 diagonally. A rook on c4 leaves a2 free. Did you spot that difference?</pre></div><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>One pawn left. Would you pick a queen?</pre><header><b>Caption</b><button onclick="copyField(this)">Copy</button></header><pre>Black’s rook chases the king down the board. Now it’s time to promote. Watch the corner carefully and see if you can spot the draw before White takes the rook.
 
-#ChessPuzzle #Underpromotion #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessPuzzle #Underpromotion #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>Which escape square makes the difference?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Would you have picked the rook? The queen takes away one escape too soon and gives Black a draw. Like this reel, comment with your first choice and share it with a friend who loves puzzles.</pre></div></section></article><article hidden=""><aside><img alt="8 Chess Opening Traps for Black. The Two-Bishop Finish" decoding="async" loading="lazy" src="images/Eight-Traps-Black-df6422a8.jpg"/><a download="Eight_Traps_for_Black.jpg" href="images/Eight-Traps-Black-df6422a8.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_8_Deadly_Traps_for_Black_Full_HD.mp4</aside><section><small>12:02   /   LONG VIDEO</small><h2>8 Deadly Traps for Black</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>8 Chess Opening Traps for Black | The Two-Bishop Finish</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>White can take Black’s queen. Before you reach for it, look at the two bishops.
+#ChessPuzzle #Underpromotion #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessPuzzle #Underpromotion #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>Which escape square makes the difference?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Would you have picked the rook? The queen takes away one escape too soon and gives Black a draw. Like this reel, comment with your first choice and share it with a friend who loves puzzles.</pre></div></section></article><article hidden=""><aside><img alt="8 Chess Opening Traps for Black. The Two-Bishop Finish" decoding="async" loading="lazy" src="images/Eight-Traps-Black-df6422a8.jpg"/><a download="Eight_Traps_for_Black.jpg" href="images/Eight-Traps-Black-df6422a8.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_8_Deadly_Traps_for_Black_Full_HD.mp4</aside><section><small>12:02   /   LONG VIDEO</small><h2>8 Deadly Traps for Black</h2><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>8 Chess Opening Traps for Black</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>White can take Black’s queen. Before you reach for it, look at the two bishops.
 
 Play through eight opening traps from Black’s side of the board. Pause before each tempting capture and look for the reply. Four lines end in checkmate. In the others, watch the escape squares disappear or a loose piece come under attack.
 
@@ -537,7 +552,7 @@ Try these eight traps from Black’s side. Pause when a piece looks free and tel
 
 #EnglundGambit #ChessTrap #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#EnglundGambit #ChessTrap #ChessUnfolds</pre><header><b>Keywords / tags</b><button onclick="copyField(this)">Copy</button></header><pre>Englund Gambit, eight move chess trap, queen fork, bishop pin, chess puzzle for Black, Chess Unfolds</pre><header><b>YouTube pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which two white pieces get in the way of a back-rank defence?</pre></div><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Would you trade queens here?</pre><header><b>Caption</b><button onclick="copyField(this)">Copy</button></header><pre>White just took the bishop. The queens face each other on the c-file. You have three seconds to choose Black’s reply.
 
-#EnglundGambit #ChessTrap #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#EnglundGambit #ChessTrap #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>What would you play after Qxc3?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>When did you spot the danger on the back rank?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/chess-setup.jpg" alt="Chess setup with an ivory king and queen at sunrise"><a href="images/chess-setup.jpg" download="chess-setup.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_001_First_Board.mp4</aside><section><small>08:00 / LONG VIDEO</small><h2>Academy 001 · Set up your first chessboard</h2><p><a class="lessonAction" href="chess-setup.html">Open lesson</a> · <a class="lessonAction" href="chess-setup.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How to Set Up a Chessboard Correctly | King and Queen Placement</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Which side of the board should be light? Place a light square at your near right. Put the rooks in the corners, then the knights and bishops. The white queen starts on d1, the black queen on d8. The kings take e1 and e8.
+#EnglundGambit #ChessTrap #ChessUnfolds</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#EnglundGambit #ChessTrap #ChessUnfolds</pre><header><b>Discussion question</b><button onclick="copyField(this)">Copy</button></header><pre>What would you play after Qxc3?</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>When did you spot the danger on the back rank?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/chess-setup.jpg" alt="Chess setup with an ivory king and queen at sunrise"><a href="images/chess-setup.jpg" download="chess-setup.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_001_First_Board.mp4</aside><section><small>08:00 / LONG VIDEO</small><h2>Academy 001 · Set up your first chessboard</h2><p><a class="lessonAction" href="chess-setup.html">Open lesson</a> · <a class="lessonAction" href="chess-setup.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How to Set Up a Chessboard | A Beginner’s Guide</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Which side of the board should be light? Place a light square at your near right. Put the rooks in the corners, then the knights and bishops. The white queen starts on d1, the black queen on d8. The kings take e1 and e8.
 
 Count all 32 pieces, then check the board from the other seat. Use files and ranks to find a square without guessing.
 
@@ -568,7 +583,7 @@ https://udaya-saman.github.io/CHESS/chess-setup.html
 02:55 Placing the rooks
 03:20 Knights and bishops
 04:24 Queen and king placement
-05:30 Pawn rows</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessSetup #ChessForBeginners #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>chessboard setup, where does the queen go, chess piece placement, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which side of the board should be light? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/legal-move.jpg" alt="Legal move? An ivory knight leaps over a row of pawns"><a href="images/legal-move.jpg" download="legal-move.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_002.mp4</aside><section><small>08:00 / LONG VIDEO</small><h2>Academy 002 · What counts as a move?</h2><p><a class="lessonAction" href="legal-move.html">Open lesson</a> · <a class="lessonAction" href="legal-move.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>What Is a Legal Chess Move? Check, Castling and Stalemate</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can a move follow the rules for a piece and still be illegal? Yes. Your move must leave your own king safe. When in check, look for a safe king move, a capture of the attacker or a block along the checking line.
+05:30 Pawn rows</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessSetup #ChessForBeginners #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>chessboard setup, where does the queen go, chess piece placement, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Which side of the board should be light? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/legal-move.jpg" alt="Legal move? An ivory knight leaps over a row of pawns"><a href="images/legal-move.jpg" download="legal-move.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_002.mp4</aside><section><small>08:00 / LONG VIDEO</small><h2>Academy 002 · What counts as a move?</h2><p><a class="lessonAction" href="legal-move.html">Open lesson</a> · <a class="lessonAction" href="legal-move.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>What Is a Legal Chess Move? Castling, Checks and Captures</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can a move follow the rules for a piece and still be illegal? Yes. Your move must leave your own king safe. When in check, look for a safe king move, a capture of the attacker or a block along the checking line.
 
 Try all three replies to a bishop check. Then compare en passant, castling and the moment a queen move changes a win into a draw.
 
@@ -605,7 +620,7 @@ https://udaya-saman.github.io/CHESS/legal-move.html
 03:54 Three replies to check
 05:24 Stalemate
 06:04 Checkmate
-06:41 Promotion</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessRules #LearnChess #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>legal chess moves, how to get out of check, en passant, castling, checkmate vs stalemate, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Can a move follow the rules for a piece and still be illegal? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/queen-trade.jpg" alt="Trade the queen? A black queen leans towards an ivory rook"><a href="images/queen-trade.jpg" download="queen-trade.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_003.mp4</aside><section><small>07:00 / LONG VIDEO</small><h2>Academy 003 · The queen, the centre and a costly trade</h2><p><a class="lessonAction" href="queen-trade.html">Open lesson</a> · <a class="lessonAction" href="queen-trade.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Chess Piece Values | Which Piece Should Take the Queen?</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Is winning a queen always worth it? Count the material, then check what your capturing piece would stop defending. A rook can be worth more on the back rank than it appears on a points chart.
+06:41 Promotion</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessRules #LearnChess #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>legal chess moves, how to get out of check, en passant, castling, checkmate vs stalemate, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Can a move follow the rules for a piece and still be illegal? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/queen-trade.jpg" alt="Trade the queen? A black queen leans towards an ivory rook"><a href="images/queen-trade.jpg" download="queen-trade.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_003.mp4</aside><section><small>07:00 / LONG VIDEO</small><h2>Academy 003 · The queen, the centre and a costly trade</h2><p><a class="lessonAction" href="queen-trade.html">Open lesson</a> · <a class="lessonAction" href="queen-trade.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Chess Piece Values | How to Judge a Trade</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Is winning a queen always worth it? Count the material, then check what your capturing piece would stop defending. A rook can be worth more on the back rank than it appears on a points chart.
 
 Compare a rook with two minor pieces, trace the pressure on f7 and try the same queen capture with a rook and a knight.
 
@@ -673,7 +688,7 @@ https://udaya-saman.github.io/CHESS/game-phases.html
 03:00 Fool’s Mate
 03:21 Developing with purpose
 04:22 The pawn race
-05:02 Winning the opposition</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessStrategy #ChessEndgame #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>stages of chess, Opera Game, Paul Morphy, king and pawn endgame, opposition, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>When should your king lead the attack? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/king-safety.jpg" alt="Safe to take? An ivory king faces a black queen with a bishop behind"><a href="images/king-safety.jpg" download="king-safety.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_005.mp4</aside><section><small>08:00 / LONG VIDEO</small><h2>Academy 005 · What can the king safely take?</h2><p><a class="lessonAction" href="king-safety.html">Open lesson</a> · <a class="lessonAction" href="king-safety.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>Can the King Take a Queen? Chess Checks and Castling Rules</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can a king capture the piece giving check? Yes, if the destination is safe after the capture. Remove the captured piece in your mind and trace every enemy attack that could reach the king’s new square.
+05:02 Winning the opposition</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#ChessStrategy #ChessEndgame #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>stages of chess, Opera Game, Paul Morphy, king and pawn endgame, opposition, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>When should your king lead the attack? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/king-safety.jpg" alt="Safe to take? An ivory king faces a black queen with a bishop behind"><a href="images/king-safety.jpg" download="king-safety.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_005.mp4</aside><section><small>08:00 / LONG VIDEO</small><h2>Academy 005 · What can the king safely take?</h2><p><a class="lessonAction" href="king-safety.html">Open lesson</a> · <a class="lessonAction" href="king-safety.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How the King Moves in Chess | Captures and Castling</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can a king capture the piece giving check? Yes, if the destination is safe after the capture. Remove the captured piece in your mind and trace every enemy attack that could reach the king’s new square.
 
 Test a pinned defender, a knight check and a double check. Then see how one pawn changes the answer to the same queen capture.
 
@@ -713,7 +728,7 @@ https://udaya-saman.github.io/CHESS/king-safety.html
 04:02 Knight and double check
 05:02 Capture or stalemate?
 06:02 The bishop on h7
-07:02 The decisive pawn</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#KingSafety #ChessRules #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>king moves in chess, king captures queen, double check, castling rules, defended squares, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Can a king capture the piece giving check? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/rook-bishop-queen.jpg" alt="Who can take it? A black rook faces a pawn with the white queen behind it"><a href="images/rook-bishop-queen.jpg" download="rook-bishop-queen.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_006.mp4</aside><section><small>09:18 / LONG VIDEO</small><h2>Academy 006 · Rooks, bishops and queens in traffic</h2><p><a class="lessonAction" href="rook-bishop-queen.html">Open lesson</a> · <a class="lessonAction" href="rook-bishop-queen.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How Rooks, Bishops and Queens Move | Can You Take the Rook?</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can a queen jump over a pawn? No. A rook moves along ranks and files. A bishop follows diagonals. A queen can use either route. All three stop at the first piece. They can capture an enemy there, but must stop short of a friendly piece.
+07:02 The decisive pawn</pre><header><b>Hashtags</b><button onclick="copyField(this)">Copy</button></header><pre>#KingSafety #ChessRules #ChessUnfolds</pre><header><b>Topics / keywords</b><button onclick="copyField(this)">Copy</button></header><pre>king moves in chess, king captures queen, double check, castling rules, defended squares, Chess Unfolds</pre><header><b>Facebook pinned comment</b><button onclick="copyField(this)">Copy</button></header><pre>Can a king capture the piece giving check? What would you check first?</pre></div></section></article><article hidden><aside><img loading="lazy" src="images/rook-bishop-queen.jpg" alt="Who can take it? A black rook faces a pawn with the white queen behind it"><a href="images/rook-bishop-queen.jpg" download="rook-bishop-queen.jpg">Save JPG</a><p>1920 × 1080 • 16:9</p>Chess_Unfolds_006.mp4</aside><section><small>09:18 / LONG VIDEO</small><h2>Academy 006 · Rooks, bishops and queens in traffic</h2><p><a class="lessonAction" href="rook-bishop-queen.html">Open lesson</a> · <a class="lessonAction" href="rook-bishop-queen.pgn" download>Save PGN</a></p><div class="platform"><header><b>Title</b><button onclick="copyField(this)">Copy</button></header><pre>How Rooks, Bishops and Queens Move in Chess</pre><header><b>Description</b><button onclick="copyField(this)">Copy</button></header><pre>Can a queen jump over a pawn? No. A rook moves along ranks and files. A bishop follows diagonals. A queen can use either route. All three stop at the first piece. They can capture an enemy there, but must stop short of a friendly piece.
 
 Follow an open file, see why a bishop stays on one colour and block Scholar’s Mate twice. At 07:51, find the only white piece that can capture the black rook in one move.
 
@@ -777,6 +792,218 @@ const reelLinks={'king-chase':42,'knight-bait':43,'halloween-gambit':44,'eight-m
 const requestedReel=reelLinks[new URLSearchParams(location.search).get('reel')]
 let story=Number.isInteger(requestedReel)?requestedReel:51,platform=0
 const scoreBoxes=[]
+const titleSets={
+ "images/The_Last_Pawn.jpg": [
+  [
+   "images/The_Last_Pawn.jpg",
+   "Carlsen vs Gukesh at Norway Chess | The Last Pawn"
+  ],
+  [
+   "images/last-pawn-b.jpg",
+   "Would You Push Carlsen’s Last Pawn Against Gukesh?"
+  ],
+  [
+   "images/last-pawn-c.jpg",
+   "Why Carlsen Marched His King to b6 Against Gukesh"
+  ]
+ ],
+ "images/Opening_Guide.jpg": [
+  [
+   "images/Opening_Guide.jpg",
+   "How to Choose a Chess Opening for White and Black"
+  ],
+  [
+   "images/opening-guide-b.jpg",
+   "Aggressive or Positional? Find Your Chess Opening"
+  ],
+  [
+   "images/opening-guide-c.jpg",
+   "12 Chess Openings Compared, From the Italian to the Sicilian"
+  ]
+ ],
+ "images/Eight_Endgames.jpg": [
+  [
+   "images/Eight_Endgames.jpg",
+   "8 Chess Endgames in 6 Minutes"
+  ],
+  [
+   "images/eight-endgames-b.jpg",
+   "How to Trap a King With Rooks, Bishops and Knights"
+  ],
+  [
+   "images/eight-endgames-c.jpg",
+   "Checkmate or Stalemate? Count the King’s Escape Squares"
+  ]
+ ],
+ "images/Extra_Pawn.jpg": [
+  [
+   "images/Extra_Pawn.jpg",
+   "Two Knights vs a Pawn | The Endgame Puzzle"
+  ],
+  [
+   "images/extra-pawn-b.jpg",
+   "Why Would You Let Your Opponent Promote?"
+  ],
+  [
+   "images/extra-pawn-c.jpg",
+   "Can Two Knights Win? One Pawn Changes the Answer"
+  ]
+ ],
+ "images/Eight_Traps_White.jpg": [
+  [
+   "images/Eight_Traps_White.jpg",
+   "8 Chess Opening Traps for White"
+  ],
+  [
+   "images/white-traps-b.jpg",
+   "Would You Give Up Your Queen for a Knight Check?"
+  ],
+  [
+   "images/white-traps-c.jpg",
+   "The Halloween Gambit and 7 More Traps for White"
+  ]
+ ],
+ "images/Basic_Openings.jpg": [
+  [
+   "images/Basic_Openings.jpg",
+   "Chess Openings for Beginners | Develop With a Plan"
+  ],
+  [
+   "images/basic-openings-b.jpg",
+   "Should You Play Bc4 Before d3? A Beginner’s Opening Mistake"
+  ],
+  [
+   "images/basic-openings-c.jpg",
+   "How Would You Play Against the Sicilian Defence?"
+  ]
+ ],
+ "images/Ponziani-cover-cb0950e8.jpg": [
+  [
+   "images/Ponziani-cover-cb0950e8.jpg",
+   "Ponziani Opening Explained | A Guide for White"
+  ],
+  [
+   "images/ponziani-b.jpg",
+   "Why Play c3 When Your Knight Needs That Square?"
+  ],
+  [
+   "images/ponziani-c.jpg",
+   "How to Prepare d4 Against Three Ponziani Defences"
+  ]
+ ],
+ "images/Ruy-cover-245a29be.jpg": [
+  [
+   "images/Ruy-cover-245a29be.jpg",
+   "Ruy Lopez Explained | The Plan Behind Bb5"
+  ],
+  [
+   "images/ruy-lopez-b.jpg",
+   "Can White Really Win the e5-Pawn in the Ruy Lopez?"
+  ],
+  [
+   "images/ruy-lopez-c.jpg",
+   "What Happens After Bxc6 in the Spanish Opening?"
+  ]
+ ],
+ "images/Eight-Traps-Black-df6422a8.jpg": [
+  [
+   "images/Eight-Traps-Black-df6422a8.jpg",
+   "8 Chess Opening Traps for Black"
+  ],
+  [
+   "images/black-traps-b.jpg",
+   "The Stafford Gambit and 7 More Traps for Black"
+  ],
+  [
+   "images/black-traps-c.jpg",
+   "Can You Find Black’s Reply Before White Takes the Bait?"
+  ]
+ ],
+ "images/chess-setup.jpg": [
+  [
+   "images/chess-setup.jpg",
+   "How to Set Up a Chessboard | A Beginner’s Guide"
+  ],
+  [
+   "images/chess-setup-b.jpg",
+   "Is Your Chessboard Sideways? Check One Corner"
+  ],
+  [
+   "images/chess-setup-c.jpg",
+   "Where Do the King and Queen Go in Chess?"
+  ]
+ ],
+ "images/legal-move.jpg": [
+  [
+   "images/legal-move.jpg",
+   "What Is a Legal Chess Move? Castling, Checks and Captures"
+  ],
+  [
+   "images/legal-move-b.jpg",
+   "In Check? Three Ways to Save Your King"
+  ],
+  [
+   "images/legal-move-c.jpg",
+   "Checkmate or Stalemate? The Rule That Decides the Game"
+  ]
+ ],
+ "images/queen-trade.jpg": [
+  [
+   "images/queen-trade.jpg",
+   "Chess Piece Values | How to Judge a Trade"
+  ],
+  [
+   "images/queen-trade-b.jpg",
+   "Two Pieces Can Take the Queen. Which One Should You Use?"
+  ],
+  [
+   "images/queen-trade-c.jpg",
+   "How Winning a Queen Can Cost You the Game"
+  ]
+ ],
+ "images/game-phases.jpg": [
+  [
+   "images/game-phases.jpg",
+   "The 3 Stages of Chess | Opening, Middlegame and Endgame"
+  ],
+  [
+   "images/game-phases-b.jpg",
+   "King or Pawn First? How to Win the Opposition"
+  ],
+  [
+   "images/game-phases-c.jpg",
+   "Why Morphy’s Opera Game Never Reached the Endgame"
+  ]
+ ],
+ "images/king-safety.jpg": [
+  [
+   "images/king-safety.jpg",
+   "How the King Moves in Chess | Captures and Castling"
+  ],
+  [
+   "images/king-safety-b.jpg",
+   "Can Your King Take a Queen That Gives Check?"
+  ],
+  [
+   "images/king-safety-c.jpg",
+   "One Pawn Changes Checkmate Into a Safe Capture"
+  ]
+ ],
+ "images/rook-bishop-queen.jpg": [
+  [
+   "images/rook-bishop-queen.jpg",
+   "How Rooks, Bishops and Queens Move in Chess"
+  ],
+  [
+   "images/rook-bishop-queen-b.jpg",
+   "Can a Queen Jump Over a Pawn? Find the Clear Path"
+  ],
+  [
+   "images/rook-bishop-queen-c.jpg",
+   "Only One Piece Can Take the Rook. Should You?"
+  ]
+ ]
+}
 const videos=document.getElementById('videos')
 const completed=document.getElementById('completed')
 const picker=document.getElementById('videoPicker')
@@ -796,8 +1023,10 @@ const catalog=[...picker.options].map((option,i)=>{
   article.querySelector('aside').lastChild.textContent,image.classList.contains('portrait')?'reels shorts':'long videos',
   ...Array.from(article.querySelectorAll('.platform'),p=>p.querySelector('pre').textContent)]
  names.push(...Array.from(article.querySelectorAll(".platform pre"),p=>p.textContent))
+ const pairs=titleSets[image.getAttribute("src")]
+ if(pairs)names.push(...pairs.map(pair=>pair[1]))
  const searchText=normaliseSearch(names.join(' '))
- return {i,option,article,image,searchText,title:article.querySelector('h2').textContent,
+ return {i,option,article,image,pairs,searchText,title:article.querySelector('h2').textContent,
   key:'chess-unfolds:completed:'+(image.dataset.completionKey || image.getAttribute('src')),time:0}
 })
 let archived=false,openItem=-1
@@ -826,6 +1055,55 @@ function setCompleted(item,done){
  status.timer=setTimeout(()=>status.textContent='',3500)
  refresh()
 }
+function pairGrid(pairs){
+ const group=document.createElement('div')
+ group.className='pairGrid'
+ group.setAttribute('role','group')
+ group.setAttribute('aria-label','YouTube titles and thumbnails')
+ for(const [n,[src,title]] of pairs.entries()){
+  const label='ABC'[n]
+  const card=document.createElement('div')
+  card.className='pair'
+  const preview=document.createElement('a')
+  preview.href=src
+  preview.target='_blank'
+  preview.rel='noopener'
+  preview.setAttribute('aria-label','Preview '+label+' in full size: '+title)
+  const im=new Image(1920,1080)
+  im.alt=title
+  im.src=src
+  im.decoding='async'
+  preview.append(im)
+  const header=document.createElement('header'), badge=document.createElement('b')
+  badge.textContent='OPTION '+label
+  const copy=document.createElement('button')
+  copy.type='button'
+  copy.textContent='Copy title'
+  copy.setAttribute('aria-label','Copy title '+label)
+  copy.onclick=()=>copyField(copy)
+  header.append(badge,copy)
+  const text=document.createElement('pre')
+  text.textContent=title
+  const save=document.createElement('a')
+  save.href=src
+  save.download=src.split('/').pop()
+  save.textContent='Save JPG '+label
+  save.className='savePair'
+  card.append(preview,header,text,save)
+  group.append(card)
+ }
+ return group
+}
+function mountPairs(item){
+ const yt=item.article.querySelector('.platform')
+ if(yt.querySelector('.pairGrid'))return
+ const title=yt.querySelector('pre')
+ const label=title.previousElementSibling
+ const group=pairGrid(item.pairs)
+ label.replaceWith(group)
+ title.remove()
+}
+
 function show(){
  const selected=archived?openItem:story
  detail.hidden=selected<0
@@ -833,6 +1111,10 @@ function show(){
  if(footer.firstElementChild!==scoreBoxes[selected])footer.replaceChildren(...(scoreBoxes[selected]?[scoreBoxes[selected]]:[]))
  for(const item of catalog){
   item.article.hidden=item.i!==selected
+  if(item.i===selected && item.pairs){
+    item.article.classList.toggle('testing',platform===0)
+    if(platform===0) mountPairs(item)
+  }
   if(item.i===selected)item.article.querySelectorAll('.platform').forEach((p,j)=>p.hidden=j!==platform)
  }
  detail.querySelectorAll('nav button').forEach((a,i)=>a.classList.toggle('on',i===platform))
@@ -915,7 +1197,7 @@ window.addEventListener('storage',e=>{
 })
 loadTimes()
 refresh()
-async function copyField(b){let el=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(el);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Copied':'Select & copy'}setTimeout(()=>b.textContent='Copy',1700)}</script>
+async function copyField(b){let el=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(el);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Copied':'Select & copy'}setTimeout(()=>b.textContent=b.closest('.pair')?'Copy title':'Copy',1700)}</script>
 <style>
 #academy .layout{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:18px;align-items:start}
 #academy .filters{display:grid;gap:10px}
@@ -1486,15 +1768,14 @@ function render(){
  target.hidden=!kit
  if(kit){
    get('Meta').textContent='TUTORIAL '+format(current)+' · '+e.topic+' · '+kit.duration
-   const im=new Image();im.src=kit.src;im.alt=kit.alt
-   target.append(im)
-   for(const [text,href] of [['Read lesson',kit.book],['Save JPG',kit.src],['Save PGN',kit.book.replace('.html','.pgn')]]){
+   target.append(pairGrid(titleSets[kit.src]))
+   for(const [text,href] of [['Read lesson',kit.book],['Save PGN',kit.book.replace('.html','.pgn')]]){
     const a=document.createElement('a');a.className='lessonAction';a.href=href;a.textContent=text
     if(text.startsWith('Save'))a.download=''
     target.append(a)
    }
    const jump=document.createElement('button')
-   jump.textContent='YouTube & Facebook copy'
+   jump.textContent='Descriptions & social copy'
    jump.onclick=()=>{
     const item=catalog.find(x=>x.image.getAttribute('src')===kit.src)
     videoSearch.value='';story=item.i;platform=0
