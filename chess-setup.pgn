@@ -1,0 +1,11 @@
+[Event "Chess Unfolds | Set up your first chessboard"]
+[Site "Chess Unfolds Academy"]
+[Date "2027.01.02"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]
+
+{Standard chess. White plays first. The queens occupy d1 and d8, and the kings occupy e1 and e8.} *

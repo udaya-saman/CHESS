@@ -1,0 +1,178 @@
+[Event "Chess Unfolds 006 | Rank and file"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "1k6/8/p7/8/3R4/8/8/7K w - - 0 1"]
+[SetUp "1"]
+
+{ 00:22  The rook can use fourteen squares from d4. } *
+
+[Event "Chess Unfolds 006 | Corner"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "1k6/8/7p/8/8/8/6K1/R7 w - - 0 1"]
+[SetUp "1"]
+
+{ 01:02  From a1, the split is still seven plus seven. } *
+
+[Event "Chess Unfolds 006 | Two turns"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "1k6/8/p7/8/3R4/8/8/7K w - - 0 1"]
+[SetUp "1"]
+
+{ 01:12  White needs two turns to reach e5. Black plays a waiting move. } 1. Rd5 a5 2. Re5 *
+
+[Event "Chess Unfolds 006 | Open file"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "4"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "7k/1p3p2/8/8/8/8/8/3R3K w - - 0 1"]
+[SetUp "1"]
+
+{ 01:32  Neither side has a pawn on the d-file. The rook attacks both b7 and f7 after landing. } 1. Rd7 *
+
+[Event "Chess Unfolds 006 | Friendly traffic"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "5"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "7k/1p3p2/8/8/3P4/8/8/3R3K w - - 0 1"]
+[SetUp "1"]
+
+{ 02:02  The rook can stop on d3 but cannot occupy d4. } *
+
+[Event "Chess Unfolds 006 | Enemy traffic"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "6"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "7k/1p3p2/8/8/3p4/8/8/3R3K w - - 0 1"]
+[SetUp "1"]
+
+{ 02:23  A capture on d4 ends the move. } 1. Rxd4 *
+
+[Event "Chess Unfolds 006 | Castling"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "7"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "rk6/8/8/8/8/8/8/4K2R w K - 0 1"]
+[SetUp "1"]
+
+{ 02:42  The king and rook are unmoved, the gap is clear and e1, f1 and g1 are safe. } 1. O-O *
+
+[Event "Chess Unfolds 006 | Diagonal reach"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "8"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "k7/1p6/8/8/3B4/8/7K/8 w - - 0 1"]
+[SetUp "1"]
+
+{ 03:02  The dark-squared bishop has thirteen choices. } *
+
+[Event "Chess Unfolds 006 | From a corner"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "9"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "k7/7p/8/8/8/8/7K/B7 w - - 0 1"]
+[SetUp "1"]
+
+{ 03:37  All seven destinations are dark. } *
+
+[Event "Chess Unfolds 006 | Colour limit"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "10"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "1k6/8/1p1p1p2/3B4/8/8/8/7K w - - 0 1"]
+[SetUp "1"]
+
+{ 03:51  The pawns on b6, d6 and f6 stand on the opposite colour to the bishop. } *
+
+[Event "Chess Unfolds 006 | The wrong bishop"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "11"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "7k/8/6KP/3B4/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+{ 04:12  After h7, the white king covers g7 and h7. The bishop guards g8. Black is stalemated. } 1. h7 1/2-1/2
+
+[Event "Chess Unfolds 006 | A gap in the queen’s reach"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "12"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "k7/8/7n/8/3Q4/8/7K/8 b - - 0 1"]
+[SetUp "1"]
+
+{ 04:51  The queen on d4 attacks 27 squares. The knight on f5 attacks d4 and cannot be taken by that queen. } 1... Nf5 2. Qb2 *
+
+[Event "Chess Unfolds 006 | Two ways to block mate"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "13"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+
+{ 05:52  The early queen threatens f7 with the bishop. The g-pawn blocks the diagonal and the knight then closes the file. } 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 ( 3... Nf6 4. Qxf7# ) 4. Qf3 Nf6 *
+
+[Event "Chess Unfolds 006 | A protected block"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "14"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "7k/q7/8/8/8/8/2NP4/6K1 w - - 0 1"]
+[SetUp "1"]
+
+{ 07:02  The knight interrupts check and the d-pawn protects it. Black captures to illustrate the cost. } 1. Ne3 Qxe3+ 2. dxe3 *
+
+[Event "Chess Unfolds 006 | Which piece can take the rook?"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "15"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "1k6/3Q4/6B1/3P4/8/RP1r4/8/7K w - - 0 1"]
+[SetUp "1"]
+
+{ 07:51  The d5 pawn stops the queen and b3 blocks the rook. Only the bishop can capture on d3. That solves the movement puzzle but stalemates Black. The variation shows a winning alternative. } 1. Bxd3 ( 1. Qa7+ Kc8 2. Bf5+ Kd8 3. Qd7# ) 1/2-1/2
+

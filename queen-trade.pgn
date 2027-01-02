@@ -1,0 +1,85 @@
+[Event "Chess Unfolds 003 | The exchange"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "6k1/5ppp/1n6/3b4/8/8/5PPP/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+{ 01:12  What can take the rook after it captures? }
+1. Rxd5 Nxd5 { White gives up a rook for a bishop. Black wins the exchange. } *
+
+[Event "Chess Unfolds 003 | Where can each piece go?"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "2b3k1/1p1p1ppp/8/3Np3/4P3/PP6/5PPP/6K1 w - - 0 1"]
+[SetUp "1"]
+
+{ 01:41  The knight on d5 has eight destinations. The bishop on c8 is blocked by its own pawns on b7 and d7. }
+*
+
+[Event "Chess Unfolds 003 | Control from a distance"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+
+{ 03:22  Watch the two diagonals that open behind the pawn. }
+1. e4 e5 2. Nf3 { The knight attacks e5 and d4 without occupying either square. } *
+
+[Event "Chess Unfolds 003 | Scholar's mate"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "4"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+
+{ 04:02  Follow the bishop and queen to f7. }
+1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 { Black attacks the queen but allows mate. The bishop protects f7. } 4. Qxf7# 1-0
+
+[Event "Chess Unfolds 003 | The two blocks"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "5"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+
+{ 04:50  Compare the position after White brings the queen to h5. }
+1. e4 e5 2. Bc4 Nc6 3. Qh5 g6 { The pawn cuts the diagonal and attacks the queen. After Qf3 the knight can block the f-file. } 4. Qf3 Nf6 *
+
+[Event "Chess Unfolds 003 | The costly capture"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "6"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[FEN "4r1k1/5ppp/8/1N6/3q4/8/5PPP/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+{ 05:20  White to play. Which piece should take the queen? }
+1. Rxd4 { The rook leaves e1 unguarded. The pawns close every escape on the second rank. } Re1# 0-1
+
+[Event "Chess Unfolds 003 | Keeping the defender"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "7"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "4r1k1/5ppp/8/1N6/3q4/8/5PPP/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+{ 06:13  Keep the defender in place. }
+1. Nxd4 { The rook still guards e1. Black could retreat with 1...Ra8 instead of losing the rook to the following demonstration. } Re1+ ( 1... Ra8 ) 2. Rxe1 *
+

@@ -1,0 +1,273 @@
+[Event "Chess Unfolds 005 | The ring"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "k7/8/8/8/4K3/8/P7/8 w - - 0 1"]
+
+{ 00:22. Count the eight neighbouring squares before checking for danger. }
+*
+
+[Event "Chess Unfolds 005 | The corner"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "k7/8/8/8/8/8/P7/7K w - - 0 1"]
+
+{ 00:44. Only g1, g2 and h2 touch h1. }
+*
+
+[Event "Chess Unfolds 005 | An attacked file"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "3r4/7k/8/8/4K3/8/P7/8 w - - 0 1"]
+
+{ 01:02. The rook denies d3, d4 and d5. White has five legal king moves. }
+*
+
+[Event "Chess Unfolds 005 | Escape"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "4"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4r3/2N4k/8/8/4K3/2B5/8/8 w - - 0 1"]
+
+{ 01:22. Stepping back to e3 would leave the king in check. Kf4 steps off the file. }
+1. Kf4 *
+
+[Event "Chess Unfolds 005 | Block"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "5"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4r3/2N4k/8/8/4K3/2B5/8/8 w - - 0 1"]
+
+{ 01:42. The bishop breaks the line between e8 and e4. }
+1. Be5 *
+
+[Event "Chess Unfolds 005 | Capture"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "6"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4r3/2N4k/8/8/4K3/2B5/8/8 w - - 0 1"]
+
+{ 01:52. The knight removes the checking rook. }
+1. Nxe8 *
+
+[Event "Chess Unfolds 005 | Starting in check"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "7"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1k2r3/8/8/8/8/8/8/4K2R w K - 0 1"]
+
+{ 02:02. White cannot castle while the rook attacks e1. }
+*
+
+[Event "Chess Unfolds 005 | Short castling"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "8"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rk6/8/8/8/8/8/8/4K2R w K - 0 1"]
+
+{ 02:12. Both pieces are unmoved and the route is clear. The king crosses f1. }
+1. O-O *
+
+[Event "Chess Unfolds 005 | Through check"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "9"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1k3r2/8/8/8/8/8/8/4K2R w K - 0 1"]
+
+{ 02:32. The black rook attacks f1. Castling is illegal even though g1 is safe. }
+*
+
+[Event "Chess Unfolds 005 | Attacked rook"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "10"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1k5r/8/8/8/8/8/8/4K2R w K - 0 1"]
+
+{ 02:42. An attack on h1 does not prevent castling. }
+1. O-O *
+
+[Event "Chess Unfolds 005 | Long castling"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "11"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1r4k1/8/8/8/8/8/8/R3K3 w Q - 0 1"]
+
+{ 02:52. The rook crosses the attacked b1 square. The king uses e1, d1 and c1. }
+1. O-O-O *
+
+[Event "Chess Unfolds 005 | Opposition"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "12"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/4k3/8/4K3/8/P7/8 w - - 0 1"]
+
+{ 03:02. Neither king may enter d5, e5 or f5. }
+*
+
+[Event "Chess Unfolds 005 | The pawn guard"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "13"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "k7/8/2p5/3n4/4K3/8/8/8 w - - 0 1"]
+
+{ 03:22. The pawn on c6 protects d5. The white king cannot capture the knight. }
+*
+
+[Event "Chess Unfolds 005 | A pinned defender"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "14"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4k3/4n3/8/8/3K4/8/8/4R3 w - - 0 1"]
+
+{ 03:32. The knight on e7 cannot expose its king. It still attacks d5 under FIDE Article 3.1.3. }
+*
+
+[Event "Chess Unfolds 005 | Knight check"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "15"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "k7/p7/8/8/8/5n2/6P1/4K3 w - - 0 1"]
+
+{ 04:02. The king cannot reach the checking knight. A pawn can take it. }
+1. gxf3 *
+
+[Event "Chess Unfolds 005 | No pawn available"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "16"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "k7/p7/8/8/8/5n2/8/4K3 w - - 0 1"]
+
+{ 04:25. A knight check cannot be blocked. The king escapes to d1. }
+1. Kd1 *
+
+[Event "Chess Unfolds 005 | Double check"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "17"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "k3r3/4b3/8/8/8/8/P7/4K3 b - - 0 1"]
+
+{ 04:30. The bishop uncovers the rook. After the check only a king move works. }
+1... Bb4+ 2. Kf1 *
+
+[Event "Chess Unfolds 005 | A safe capture"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "18"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "8/8/8/3k4/8/8/7p/6K1 w - - 0 1"]
+
+{ 05:02. After the pawn falls, neither player can give mate. The position is dead. }
+1. Kxh2 1/2-1/2
+
+[Event "Chess Unfolds 005 | A protected pawn"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "19"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/6k1/7p/6K1 w - - 0 1"]
+
+{ 05:23. Black guards h2. The displayed reply to Kh1 leaves White stalemated. }
+1. Kh1 Kh3 1/2-1/2
+
+[Event "Chess Unfolds 005 | The distant bishop"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "20"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[SetUp "1"]
+[FEN "6k1/p6b/8/8/8/8/P1q5/2K5 w - - 0 1"]
+
+{ 06:02. The bishop on h7 protects c2. The queen covers b1, d1, b2 and d2. White is checkmated. }
+0-1
+
+[Event "Chess Unfolds 005 | The original puzzle"]
+[Site "Instructional study"]
+[Date "2027.01.02"]
+[Round "21"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "6k1/p6b/8/8/4P3/8/P1q5/2K5 w - - 0 1"]
+
+{ 07:02. The pawn on e4 blocks the diagonal. Taking the queen is the only legal move. }
+1. Kxc2 *
+
